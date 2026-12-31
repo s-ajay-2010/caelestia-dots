@@ -38,13 +38,6 @@ The base is Caelestia shell 2.7.0. On top of it I added:
 Every panel is pictured and measured in [`description.md`](description.md). (Notifications and calendar events in the
 screenshots are made up, and personal names and counts are pixelated.)
 
-## Why I made it
-
-I spend most of my day in this desktop, and I wanted the things I keep checking in the browser (how long I've coded
-today on Hackatime, how many YSWS reviews are waiting, what's on my calendar) one mouse-flick away at the top of the
-screen instead. Caelestia already looked the way I wanted, so I built those pieces into it in its own style. Writing it all
-down in `description.md` started as a way to rebuild the same desktop on Windows, which became the `main` branch.
-
 ## Install
 
 Needs Arch Linux (or an Arch-based distro) and an AUR helper such as `yay`. These are my real configs, so back up
