@@ -68,6 +68,7 @@ grim
 grub
 gst-plugin-pipewire
 gst-thumbnailers
+gtk4
 gum
 gvfs
 gvfs-afc
@@ -89,6 +90,7 @@ iwd
 kitty
 lazygit
 less
+libadwaita
 libpulse
 libva-intel-driver
 libvdpau-va-gl
@@ -134,6 +136,7 @@ proton-vpn-cli
 proton-vpn-gtk-app
 pyside6
 python-django
+python-gobject
 python-matplotlib
 python-pandas
 python-pip

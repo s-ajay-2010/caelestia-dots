@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Daily Tracker
+Comment=Write what you did, learned, missed and fucked up
+Exec=daily-tracker
+Icon=x-office-calendar
+Categories=Utility;
+StartupWMClass=io.github.s_ajay_2010.DailyTracker
