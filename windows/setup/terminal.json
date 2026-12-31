@@ -1,0 +1,29 @@
+{
+  "profiles": {
+    "defaults": {
+      "colorScheme": "Caelestia",
+      "font": { "face": "JetBrainsMono Nerd Font", "size": 12 },
+      "opacity": 78,
+      "useAcrylic": false,
+      "padding": "25",
+      "cursorShape": "bar",
+      "historySize": 10000,
+      "scrollbarState": "hidden"
+    }
+  },
+  "schemes": [
+    {
+      "name": "Caelestia",
+      "background": "#141315", "foreground": "#E6E1E5",
+      "cursorColor": "#C9C4D6", "selectionBackground": "#C9C4D6",
+      "black": "#353434",  "brightBlack": "#AC9FA9",
+      "red": "#BB6BFF",    "brightRed": "#CC8EFF",
+      "green": "#FFBAC2",  "brightGreen": "#FFD2D5",
+      "yellow": "#FFDCF2", "brightYellow": "#FFF0F6",
+      "blue": "#9EA8D8",   "brightBlue": "#B8C0DD",
+      "purple": "#BC9CE7", "brightPurple": "#D0B3F1",
+      "cyan": "#9DCEFF",   "brightCyan": "#BAE0FF",
+      "white": "#E8D3DE",  "brightWhite": "#FFFFFF"
+    }
+  ]
+}

@@ -1,9 +1,12 @@
-# caelestia-dots · Arch
+# caelestia-dots
 
-My Arch Linux + Hyprland desktop, built on a customised [Caelestia](https://github.com/caelestia-dots/shell) shell.
+My desktop, built on a customised [Caelestia](https://github.com/caelestia-dots/shell) shell: on **Arch Linux +
+Hyprland**, and as a native **Windows 11** port of the same shell, so both of my boots look and work the same.
 
-> This is the **`dots-arch`** branch: the Linux setup I use every day. The [`main`](../../tree/main) branch is the
-> same desktop plus a native **Windows 11** port of the shell.
+| Branch | What's in it |
+|---|---|
+| **`main`** (this one) | The Arch setup plus the Windows 11 port in [`windows/`](windows/) |
+| [`dots-arch`](../../tree/dots-arch) | Only the Arch + Hyprland setup |
 
 ![The dashboard growing out of the frame, with the weather tab open](reference/screenshots/05-weather.jpg)
 
@@ -35,17 +38,26 @@ The base is Caelestia shell 2.7.0. On top of it I added:
 | ![Hackatime tab](reference/screenshots/06-hackatime.jpg) | ![Screenshot editor](reference/screenshots/19-screenshot-editor.jpg) | ![Toasts](reference/screenshots/33-toasts.jpg) |
 | Hackatime tab | Screenshot editor | Toasts |
 
-Every panel is pictured and measured in [`description.md`](description.md). (Notifications and calendar events in the
-screenshots are made up, and personal names and counts are pixelated.)
+Every panel is pictured and measured in [`description.md`](description.md). The screenshots are from Arch; the Windows
+port runs the same QML, so it looks the same. (Notifications and calendar events in the screenshots are made up, and
+personal names and counts are pixelated.)
 
-## Install
+### The Windows 11 port
+
+[`windows/`](windows/) runs the same shell as a native Windows program: the original QML and C++ sources, built with
+Qt 6, with small replacements for the Linux-only parts. GlazeWM does the tiling. It brings over the frame and every
+panel, the workspace slide, touchpad swipes, tray menus, blur behind windows and the Windows logo in the bar, and the
+Reviews and Calendar features work there too (reviews through a small browser extension). How it differs from Linux is
+listed in [`windows/README.md`](windows/README.md#different-from-linux).
+
+## Install on Arch
 
 Needs Arch Linux (or an Arch-based distro) and an AUR helper such as `yay`. These are my real configs, so back up
 your own first: the steps below overwrite files in `~/.config` and `~/.local`.
 
 1. **Get the files**
    ```bash
-   git clone -b dots-arch https://github.com/s-ajay-2010/caelestia-dots ~/caelestia-dots
+   git clone https://github.com/s-ajay-2010/caelestia-dots ~/caelestia-dots
    cd ~/caelestia-dots
    ```
 2. **Install packages.** `packages/native.txt` and `packages/aur.txt` are my whole system, so skim them and delete
@@ -67,13 +79,36 @@ your own first: the steps below overwrite files in `~/.config` and `~/.local`.
 - **Hackatime:** put your API key in `~/.wakatime.cfg` (`api_key = ...`), as the WakaTime/Hackatime setup does.
 - **Google Calendar:** create an OAuth client of type "Desktop app" in the Google Cloud console with the Calendar and
   Tasks APIs enabled, save it as `~/.config/caelestia/gcal/client_secret.json`, then run `gcal auth`.
-- **Reviews:** the review sites' addresses in `.local/bin/ysws-reviews` are placeholders (`ari.example`, ...). Put in the
+- **Reviews:** the review sites' addresses in `.local/bin/ysws-reviews` (and `windows/extension/` on Windows) are placeholders (`ari.example`, ...). Put in the
   real ones for the sites you review on, sign in to them in Brave, and turn the Reviews card on in Settings → Plugins.
 - Every custom feature can be switched off in **Settings → Plugins** (`.config/caelestia/plugins.json`).
 
+## Install on Windows 11
+
+There is no prebuilt download yet, so the shell is built from source with MSYS2.
+
+1. **Install the tools:** [MSYS2](https://www.msys2.org), and from winget: GlazeWM (3.10 or newer), PowerShell 7,
+   Starship and JetBrainsMono Nerd Font.
+2. **Build** in the MSYS2 UCRT64 shell, with GCC, CMake, Ninja, Python, Qt 6.12, FFmpeg, libqalculate and aubio
+   installed (see [`windows/README.md`](windows/README.md#build)):
+   ```bash
+   git clone https://github.com/s-ajay-2010/caelestia-dots
+   cd caelestia-dots/windows
+   ./build.sh && tools/deploy.sh
+   ```
+3. **Install** from PowerShell, in the same `windows` folder:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File dist\setup\install.ps1
+   ```
+   It sets up the shell, GlazeWM, Windows Terminal and the prompt, starts the shell at sign-in, and keeps a backup of
+   every file it replaces. `~\.local\share\caelestia\app\setup\restore.ps1` undoes all of it.
+4. **Optional:** load `~\.local\share\caelestia\app\extension` as an unpacked extension in Brave for review counts, and
+   run `caelestia.exe gcal auth` for Google Calendar. Details are in [`windows/README.md`](windows/README.md).
+
 ## Keys worth knowing
 
-Hover does most things, but these help (all in `.config/hypr/variables.lua`):
+Hover does most things, but these help on Arch (all in `.config/hypr/variables.lua`). On Windows they live in
+`~\.config\caelestia\keybinds.json`; the lock screen is Windows' own (`Win+L`) and the power menu is `Ctrl+Alt+End`.
 
 | Keys | Does |
 |---|---|
@@ -107,6 +142,7 @@ Hover does most things, but these help (all in `.config/hypr/variables.lua`):
 | `reference/fonts/` | Material Symbols Rounded (Apache-2.0) and Rubik (OFL) |
 | `reference/caelestia-shell-2.7.0/`, `caelestia-lib-0.1.0/`, `m3shapes/` | Upstream C++ sources (GPL-3.0, GPL-3.0, Apache-2.0) |
 | `session/preview-tools/` | Scripts that render panels in an isolated copy of the shell and export `reference/` data |
+| `windows/` | The Windows 11 port: native shell, browser extension, installer and tests |
 
 ## Not included
 

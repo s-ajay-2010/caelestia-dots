@@ -1,0 +1,86 @@
+{
+    "appearance": {
+        "transparency": {
+            "enabled": true
+        }
+    },
+    "dashboard": {
+        "enabled": true,
+        "showClockSeconds": true,
+        "showMedia": true,
+        "showOnHover": true
+    },
+    "general": {
+        "apps": {
+            "terminal": [
+                "wt.exe"
+            ],
+            "explorer": [
+                "explorer.exe"
+            ],
+            "playback": [
+                "xdg-open"
+            ],
+            "audio": [
+                "sndvol.exe"
+            ]
+        },
+        "language": "",
+        "idle": {
+            "timeouts": []
+        }
+    },
+    "launcher": {
+        "enableDangerousActions": true,
+        "maxShown": 4,
+        "maxWallpapers": 10,
+        "showOnHover": false,
+        "useFuzzy": {
+            "actions": true,
+            "apps": true,
+            "schemes": true,
+            "wallpapers": true
+        },
+        "vimKeybinds": true
+    },
+    "osd": {
+        "enableMicrophone": false
+    },
+    "services": {
+        "clockFormat": "TwelveHour",
+        "defaultPlayer": "Cider",
+        "weatherLocation": ""
+    },
+    "utilities": {
+        "quickToggles": [
+            {
+                "enabled": true,
+                "id": "wifi"
+            },
+            {
+                "enabled": true,
+                "id": "bluetooth"
+            },
+            {
+                "enabled": true,
+                "id": "mic"
+            },
+            {
+                "enabled": true,
+                "id": "settings"
+            },
+            {
+                "enabled": true,
+                "id": "gameMode"
+            },
+            {
+                "enabled": true,
+                "id": "dnd"
+            },
+            {
+                "enabled": true,
+                "id": "vpn"
+            }
+        ]
+    }
+}
