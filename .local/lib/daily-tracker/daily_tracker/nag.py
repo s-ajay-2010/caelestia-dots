@@ -6,6 +6,10 @@ from datetime import date, datetime, timedelta
 from .store import Store
 
 
+def long_date(day: date) -> str:
+    return f"{day:%A} {day.day} {day:%B}"
+
+
 @dataclass(frozen=True)
 class Nag:
     day: date

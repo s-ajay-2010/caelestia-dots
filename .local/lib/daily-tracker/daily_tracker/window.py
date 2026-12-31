@@ -9,7 +9,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, GLib, Gtk  # noqa: E402
 
-from .nag import Nag, Nagger  # noqa: E402
+from .nag import Nag, Nagger, long_date  # noqa: E402
 from .store import FIELDS, blank_fields  # noqa: E402
 
 QUESTIONS = {
@@ -20,10 +20,6 @@ QUESTIONS = {
 }
 # Some days nothing went wrong. The other two always deserve a real answer.
 CAN_BE_NOTHING = ("missed", "fucked_up")
-
-
-def long_date(day: date) -> str:
-    return f"{day:%A} {day.day} {day:%B}"
 
 
 def minutes_text(minutes: float) -> str:

@@ -46,6 +46,11 @@ Singleton {
                     desc: "Off shows your profile card instead"
                 },
                 {
+                    key: "trackerCard",
+                    name: "Daily Tracker card",
+                    desc: "Streak, or the day you still have to write, above the clock"
+                },
+                {
                     key: "wideCalendar",
                     name: "Wide calendar",
                     desc: "Off shows the CPU, memory and storage bars beside it"
@@ -119,6 +124,7 @@ Singleton {
             property bool reviewsTab: true
             property bool hackatimeCard: true
             property bool reviewsCard: true
+            property bool trackerCard: true
             property bool wideCalendar: true
             property bool calendarDots: true
             property bool calendarDayView: true

@@ -2,7 +2,6 @@
 
 import os
 import signal
-import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -13,9 +12,9 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from . import hypr  # noqa: E402
-from .nag import Nag, Nagger  # noqa: E402
+from .nag import Nag, Nagger, long_date  # noqa: E402
 from .store import Store, load_config  # noqa: E402
-from .window import CheckInWindow, long_date, minutes_text  # noqa: E402
+from .window import CheckInWindow, minutes_text  # noqa: E402
 
 APP_ID = "io.github.s_ajay_2010.DailyTracker"
 # Checked against the wall clock, so waking from sleep is noticed right away.
@@ -118,34 +117,11 @@ class App(Adw.Application):
         return GLib.SOURCE_REMOVE
 
 
-def print_status() -> None:
-    now = datetime.now()
-    nagger = Nagger(Store(), load_config())
-    today = nagger.today(now)
-    nag = nagger.current(now)
-    print(f"Today:   {long_date(today)}, {'written' if nagger.store.is_written(today) else 'blank'}")
-    print(f"Streak:  {nagger.store.streak(today)}")
-    if nag:
-        print(f"Nagging: {long_date(nag.day)}{' (overdue)' if nag.overdue else ''}")
-    print(f"Entries: {nagger.store.root / 'entries'}")
-
-
-def main() -> int:
-    args = sys.argv[1:]
-    if args == ["status"]:
-        print_status()
-        return 0
-    if args not in ([], ["--background"]):
-        print("usage: daily-tracker [status | --background]\n")
-        print("  (nothing)     open the check-in window")
-        print("  status        print today, streak and what is overdue")
-        print("  --background  watch the clock and pop up (the service runs this)")
-        return 0 if args in (["-h"], ["--help"]) else 2
-    background = bool(args)
+def run(background: bool) -> int:
     app = App(resident=background)
     if background:
         app.register(None)
         if app.get_is_remote():
             print("Already running.")
             return 0
-    return app.run([sys.argv[0]])
+    return app.run([])

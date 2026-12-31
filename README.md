@@ -71,6 +71,7 @@ your own first: the steps below overwrite files in `~/.config` and `~/.local`.
   real ones for the sites you review on, sign in to them in Brave, and turn the Reviews card on in Settings → Plugins.
 - **Daily Tracker:** asks every evening what you did, learned, missed and fucked up, and nags the next day until you
   write it. Turn it on with `systemctl --user enable --now daily-tracker`, or open it once with `daily-tracker`.
+  A dashboard card above the clock shows your streak or the day you still have to write; click it to open.
   Entries stay in `~/.local/share/daily-tracker`, which this repo ignores.
 - Every custom shell feature can be switched off in **Settings → Plugins** (`.config/caelestia/plugins.json`).
 

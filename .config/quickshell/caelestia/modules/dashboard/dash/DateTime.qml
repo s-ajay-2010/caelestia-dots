@@ -11,6 +11,9 @@ import qs.services
 Item {
     id: root
 
+    // Smaller digits when another card shares the column
+    property real fontScale: 1
+
     anchors.top: parent.top
     anchors.bottom: parent.bottom
     implicitWidth: Tokens.sizes.dashboard.dateTimeWidth
@@ -26,14 +29,14 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             text: Time.hourStr
             color: Colours.palette.secondary
-            font: Tokens.font.clock.size(28).weight(Font.DemiBold).build()
+            font: Tokens.font.clock.size(root.fontScale * 28).weight(Font.DemiBold).build()
         }
 
         StyledText {
             Layout.alignment: Qt.AlignHCenter
             text: "•••"
             color: Colours.palette.primary
-            font: Tokens.font.clock.size(28 * 0.9).build()
+            font: Tokens.font.clock.size(root.fontScale * 28 * 0.9).build()
         }
 
         StyledText {
@@ -41,7 +44,7 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             text: Time.minuteStr
             color: Colours.palette.secondary
-            font: Tokens.font.clock.size(28).weight(Font.DemiBold).build()
+            font: Tokens.font.clock.size(root.fontScale * 28).weight(Font.DemiBold).build()
         }
 
         Loader {
@@ -54,7 +57,7 @@ Item {
             sourceComponent: StyledText {
                 text: "•••"
                 color: Colours.palette.primary
-                font: Tokens.font.clock.size(28 * 0.9).build()
+                font: Tokens.font.clock.size(root.fontScale * 28 * 0.9).build()
             }
         }
         Loader {
@@ -67,7 +70,7 @@ Item {
             sourceComponent: StyledText {
                 text: Time.format("ss")
                 color: Colours.palette.secondary
-                font: Tokens.font.clock.size(28).weight(Font.DemiBold).build()
+                font: Tokens.font.clock.size(root.fontScale * 28).weight(Font.DemiBold).build()
             }
         }
 
@@ -81,7 +84,7 @@ Item {
             sourceComponent: StyledText {
                 text: Time.amPmStr
                 color: Colours.palette.primary
-                font: Tokens.font.clock.size(18).weight(Font.DemiBold).build()
+                font: Tokens.font.clock.size(root.fontScale * 18).weight(Font.DemiBold).build()
             }
         }
     }
