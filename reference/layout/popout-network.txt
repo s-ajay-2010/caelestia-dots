@@ -1,0 +1,53 @@
+- Wrapper 0,0 352×480
+  - Network 16,16 320×448
+    - RowLayout 16,351 316×28
+      - MaterialIcon 308,353 20×24 "link" icon 20px w400 onSurface ink 20×24
+      - StyledText 76,353 216×24 "Network 1" GSF 19px w400 onSurface ink 209.8×24 elided
+      - MaterialIcon 16,353 20×24 "network_wifi_1_bar" icon 20px w400 onSurfaceVariant ink 20×24
+      - MaterialIcon 44,353 20×24 "lock" icon 20px w400 onSurface ink 20×24
+    - RowLayout 16,387 316×28
+      - MaterialIcon 308,389 20×24 "link" icon 20px w400 onSurface ink 20×24
+      - StyledText 76,389 216×24 "Network 2" GSF 19px w400 onSurface ink 154×24
+      - MaterialIcon 16,389 20×24 "signal_wifi_0_bar" icon 20px w400 onSurfaceVariant ink 20×24
+      - MaterialIcon 44,389 20×24 "lock" icon 20px w400 onSurface ink 20×24
+    - StyledRect 16,431 320×33 r16.5 primaryContainer
+      - RowLayout 95,435 161×25
+        - MaterialIcon 95,436 20×24 "wifi_find" icon 20px w400 onPrimaryContainer ink 20×24
+        - StyledText 123,437 133×21 "Rescan networks" GSF 16px w400 onPrimaryContainer ink 132.1×21
+    - RowLayout 16,315 316×28
+      - MaterialIcon 308,317 20×24 "link" icon 20px w400 onSurface ink 20×24
+      - StyledText 76,317 216×24 "Network 3" GSF 19px w400 onSurface ink 125.4×24
+      - MaterialIcon 16,317 20×24 "network_wifi_1_bar" icon 20px w400 onSurfaceVariant ink 20×24
+      - MaterialIcon 44,317 20×24 "lock" icon 20px w400 onSurface ink 20×24
+    - StyledText 16,28 78×24 "Wireless" GSF 19px w500 onSurface ink 77.7×24
+    - StyledText 16,65 253×21 "Enabled" GSF 16px w400 onSurface ink 63.1×21
+    - StyledSwitch 281,60 51×30
+      - StyledRect 281,60 51×30 r15 primary
+        - StyledRect 304,62 26×26 r13 onPrimary
+    - RowLayout 16,279 316×28
+      - MaterialIcon 308,281 20×24 "link" icon 20px w400 onSurface ink 20×24
+      - StyledText 76,281 216×24 "Network 4" GSF 19px w400 onSurface ink 145.9×24
+      - MaterialIcon 16,281 20×24 "network_wifi_1_bar" icon 20px w400 onSurfaceVariant ink 20×24
+      - MaterialIcon 44,281 20×24 "lock" icon 20px w400 onSurface ink 20×24
+    - StyledText 16,106 164×21 "13 networks available" GSF 16px w400 onSurfaceVariant ink 163.5×21
+    - RowLayout 16,135 316×28
+      - StyledRect 304,135 28×28 r14 primary
+        - MaterialIcon 308,137 20×24 "link_off" icon 20px w400 onPrimary ink 20×24
+      - StyledText 76,137 216×24 "Network 5" GSF 19px w500 primary ink 124.6×24
+      - MaterialIcon 16,137 20×24 "network_wifi_3_bar" icon 20px w400 primary ink 20×24
+      - MaterialIcon 44,137 20×24 "lock" icon 20px w400 onSurface ink 20×24
+    - RowLayout 16,243 316×28
+      - MaterialIcon 308,245 20×24 "link" icon 20px w400 onSurface ink 20×24
+      - StyledText 76,245 216×24 "Network 6" GSF 19px w400 onSurface ink 113.7×24
+      - MaterialIcon 16,245 20×24 "network_wifi_1_bar" icon 20px w400 onSurfaceVariant ink 20×24
+      - MaterialIcon 44,245 20×24 "lock" icon 20px w400 onSurface ink 20×24
+    - RowLayout 16,171 316×28
+      - MaterialIcon 308,173 20×24 "link" icon 20px w400 onSurface ink 20×24
+      - StyledText 76,173 216×24 "Network 7" GSF 19px w400 onSurface ink 154.7×24
+      - MaterialIcon 16,173 20×24 "network_wifi_3_bar" icon 20px w400 onSurfaceVariant ink 20×24
+      - MaterialIcon 44,173 20×24 "lock" icon 20px w400 onSurface ink 20×24
+    - RowLayout 16,207 316×28
+      - MaterialIcon 308,209 20×24 "link" icon 20px w400 onSurface ink 20×24
+      - StyledText 76,209 216×24 "Network 8" GSF 19px w400 onSurface ink 38.2×24
+      - MaterialIcon 16,209 20×24 "network_wifi_2_bar" icon 20px w400 onSurfaceVariant ink 20×24
+      - MaterialIcon 44,209 20×24 "lock" icon 20px w400 onSurface ink 20×24

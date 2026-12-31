@@ -1,0 +1,83 @@
+- Wrapper 0,0 430×683
+  - StyledFlickable 16,6 408×661
+    - NotifGroupCard 16,476 408×191 r16 t.surfaceContainer
+      - NotifAvatar 28,488 42×42
+        - MaterialShapeItem 28,488 42×42 shape Circle secondaryContainer
+        - FadeIcon 20,480 57×57
+      - Column 82,488 330×167
+        - NotifGroupHeader 82,488 330×25
+          - StyledText 82,490 256.2×21 "Calendar" GSF 16px w400 onSurfaceVariant ink 71.1×21
+          - StyledText 346.2,490 32.8×21 "now" GSF 16px w400 outline ink 32.8×21
+          - MaterialIcon 389.5,489 20×24 rot 180 "expand_more" icon 20px w400 onSurfaceVariant ink 20×24
+        - NotifItem 82,517 330×138
+          - StyledText 82,517 322×21 "Design review at 3 PM" GSF 16px w400 onSurface ink 170.1×21
+          - WrappedLoader 82,542 330×113
+            - StyledText 82,542 330×63 "Starts in 15 minutes. **Bring the panel sketches** and the colour notes from last week." GSF 16px w400 onSurfaceVariant ink 330×63
+            - NotifActions 82,617 330×38
+              - IconButton 374,617 38×38 r19 t.surfaceContainerHighest
+                - MaterialIcon 381,622 24×29 "content_copy" icon 24px w400 onSurfaceVariant ink 24×29 FILL 1
+              - TextButton 249,617 121×38 r19 t.surfaceContainerHighest
+                - StyledText 261,625 97×21 "Snooze" GSF 16px w400 onSurfaceVariant ink 57.1×21 centred
+              - IconButton 82,617 38×38 r19 t.surfaceContainerHighest
+                - MaterialIcon 89,622 24×29 "close" icon 24px w400 onSurfaceVariant ink 24×29 FILL 1
+              - TextButton 124,617 121×38 r19 t.surfaceContainerHighest
+                - StyledText 136,625 97×21 "Join" GSF 16px w400 onSurfaceVariant ink 32.9×21 centred
+    - NotifGroupCard 16,315 408×149 r16 secondaryContainer
+      - NotifAvatar 28,327 42×42
+        - MaterialShapeItem 28,327 42×42 shape SoftBurst primary
+        - MaterialIcon 37,334 24×29 "power" icon 24px w400 onPrimary ink 24×29
+      - Column 82,327 330×125
+        - NotifGroupHeader 82,327 330×25
+          - StyledText 82,329 256.2×21 "Battery" GSF 16px w400 onSurfaceVariant ink 56.5×21
+          - StyledText 346.2,329 32.8×21 "now" GSF 16px w400 secondary ink 32.8×21
+          - MaterialIcon 389.5,328 20×24 rot 180 "expand_more" icon 20px w400 onSurfaceVariant ink 20×24
+        - NotifItem 82,356 330×96
+          - StyledText 82,356 322×21 "Battery is low" GSF 16px w400 onSecondaryContainer ink 103.5×21
+          - WrappedLoader 82,381 330×71
+            - StyledText 82,381 330×21 "Plug in a charger soon." GSF 16px w400 secondary ink 330×21
+            - NotifActions 82,414 330×38
+              - IconButton 82,414 163×38 r19 secondary
+                - MaterialIcon 152,419 24×29 "close" icon 24px w400 onSecondary ink 24×29 FILL 1
+              - IconButton 249,414 163×38 r19 secondary
+                - MaterialIcon 319,419 24×29 "content_copy" icon 24px w400 onSecondary ink 24×29 FILL 1
+    - NotifGroupCard 16,6 408×297 r16 t.surfaceContainer
+      - NotifAvatar 28,51 42×42
+        - ClipRect 50,73 20×20 r10 secondaryContainer
+          - FadeIcon 48,71 24×24
+          - RoundedMask 50,73 20×20 secondaryContainer
+        - MaterialShapeItem 28,51 42×42 shape Circle secondaryContainer
+        - FadeImage 28,51 42×42
+      - Column 82,18 330×273
+        - NotifGroupHeader 82,18 330×25
+          - StyledText 82,20 232.3×21 "Files" GSF 16px w400 onSurfaceVariant ink 34.6×21
+          - StyledText 322.3,20 32.8×21 "now" GSF 16px w400 transparent ink 32.8×21
+          - StyledRect 363.1,18 48.9×25 r12.5 t.surfaceContainerHigh
+            - StyledText 373.1,20 9×21 "2" GSF 16px w400 onSurfaceVariant ink 9×21
+            - MaterialIcon 386,17 20×24 rot 180 "expand_more" icon 20px w400 onSurfaceVariant ink 20×24
+        - NotifGroupList 82,47 330×244
+          - NotifItem 82,171 330×120 r12 t.surfaceContainerHigh
+            - StyledText 367.2,183 32.8×21 "now" GSF 16px w400 outline ink 32.8×21
+            - StyledText 94,183 265.2×21 "Backup finished" GSF 16px w400 onSurface ink 123.8×21
+            - WrappedLoader 94,208 306×71
+              - StyledText 94,208 306×21 "148 files copied to the external drive." GSF 16px w400 onSurfaceVariant ink 306×21
+              - NotifActions 94,241 306×38
+                - IconButton 94,241 151×38 r19 t.surfaceContainerHighest
+                  - MaterialIcon 158,246 24×29 "close" icon 24px w400 onSurfaceVariant ink 24×29 FILL 1
+                - IconButton 249,241 151×38 r19 t.surfaceContainerHighest
+                  - MaterialIcon 313,246 24×29 "content_copy" icon 24px w400 onSurfaceVariant ink 24×29 FILL 1
+            - NotifAvatar 28,175 42×42
+              - ClipRect 50,197 20×20 r10 secondaryContainer
+                - FadeIcon 48,195 24×24
+                - RoundedMask 50,197 20×20 secondaryContainer
+              - MaterialShapeItem 28,175 42×42 shape Circle secondaryContainer
+              - FadeImage 28,175 42×42
+          - NotifItem 82,47 330×120 r12 t.surfaceContainerHigh
+            - StyledText 367.2,59 32.8×21 "now" GSF 16px w400 outline ink 32.8×21
+            - StyledText 94,59 265.2×21 "Download complete" GSF 16px w400 onSurface ink 157.4×21
+            - WrappedLoader 94,84 306×71
+              - StyledText 94,84 306×21 "wallpaper-pack.zip is ready to open." GSF 16px w400 onSurfaceVariant ink 306×21
+              - NotifActions 94,117 306×38
+                - IconButton 94,117 151×38 r19 t.surfaceContainerHighest
+                  - MaterialIcon 158,122 24×29 "close" icon 24px w400 onSurfaceVariant ink 24×29 FILL 1
+                - IconButton 249,117 151×38 r19 t.surfaceContainerHighest
+                  - MaterialIcon 313,122 24×29 "content_copy" icon 24px w400 onSurfaceVariant ink 24×29 FILL 1

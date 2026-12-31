@@ -1,0 +1,25 @@
+- Toasts 0,0 406×332
+  - ToastItem 0,0 406×77 r16 surface border 1 outlineVariant 30%
+    - Elevation 0,0 406×77 r16 #000000 70%
+    - StyledRect 12,8 61×61 r16 surfaceContainerHigh
+      - MaterialIcon 25,16 37×45 "power" icon 37px w400 onSurfaceVariant ink 37×45
+    - StyledText 85,16 309×24 "Charger plugged in" GSF 19px w500 onSurface ink 178.5×24
+    - StyledText 85,40 309×21 "Battery is charging" GSF 16px w400 onSurface ink 145.2×21 opacity 80%
+  - ToastItem 0,85 406×77 r16 successContainer border 1 success 30%
+    - Elevation 0,85 406×77 r16 #000000 70%
+    - StyledRect 12,93 61×61 r16 success
+      - MaterialIcon 25,101 37×45 "vpn_key" icon 37px w400 onSuccess ink 37×45
+    - StyledText 85,101 309×24 "VPN connected" GSF 19px w500 onSuccessContainer ink 143.3×24
+    - StyledText 85,125 309×21 "Connected to Example" GSF 16px w400 onSuccessContainer ink 177.9×21 opacity 80%
+  - ToastItem 0,255 406×77 r16 errorContainer border 1 error 30%
+    - Elevation 0,255 406×77 r16 #000000 70%
+    - StyledRect 12,263 61×61 r16 error
+      - MaterialIcon 25,271 37×45 "error" icon 37px w400 onError ink 37×45
+    - StyledText 85,271 309×24 "VPN error" GSF 19px w500 onErrorContainer ink 90.5×24
+    - StyledText 85,295 309×21 "Example: could not connect" GSF 16px w400 onErrorContainer ink 216.8×21 opacity 80%
+  - ToastItem 0,170 406×77 r16 secondary border 1 secondaryContainer 30%
+    - Elevation 0,170 406×77 r16 #000000 70%
+    - StyledRect 12,178 61×61 r16 secondaryContainer
+      - MaterialIcon 25,186 37×45 "battery_android_frame_2" icon 37px w400 onSecondaryContainer ink 37×45
+    - StyledText 85,186 309×24 "Low battery" GSF 19px w500 onSecondary ink 110.3×24
+    - StyledText 85,210 309×21 "You might want to plug in a charger" GSF 16px w400 onSecondary ink 275.8×21 opacity 80%

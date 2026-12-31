@@ -1,0 +1,25 @@
+[Default Applications]
+text/html=brave-origin-beta.desktop
+x-scheme-handler/http=brave-origin-beta.desktop
+x-scheme-handler/https=brave-origin-beta.desktop
+x-scheme-handler/about=brave-origin-beta.desktop
+x-scheme-handler/unknown=brave-origin-beta.desktop
+x-scheme-handler/itms=cider.desktop
+x-scheme-handler/notion=notion.desktop
+x-scheme-handler/slack=slack.desktop
+x-scheme-handler/cider=cider.desktop
+x-scheme-handler/itmss=cider.desktop
+x-scheme-handler/music=cider.desktop
+x-scheme-handler/itunes=cider.desktop
+image/png=brave-origin-beta.desktop
+application/x-executable=org.kde.dolphin.desktop
+application/pdf=brave-browser-beta.desktop
+x-scheme-handler/notion-agents=notion.desktop
+text/markdown=brave-origin-beta.desktop
+image/jpeg=brave-browser-beta.desktop
+text/plain=brave-origin-beta.desktop
+video/mp4=brave-origin-beta.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+image/webp=brave-origin-beta.desktop
+
+[Added Associations]

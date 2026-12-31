@@ -1,0 +1,42 @@
+- Wrapper 0,0 430×374
+  - StyledFlickable 16,6 408×352
+    - NotifGroupCard 16,167 408×191 r16 t.surfaceContainer
+      - NotifAvatar 28,179 42×42
+        - MaterialShapeItem 28,179 42×42 shape Circle secondaryContainer
+        - FadeIcon 20,171 57×57
+      - Column 82,179 330×167
+        - NotifGroupHeader 82,179 330×25
+          - StyledText 82,181 256.2×21 "Calendar" GSF 16px w400 onSurfaceVariant ink 71.1×21
+          - StyledText 346.2,181 32.8×21 "now" GSF 16px w400 outline ink 32.8×21
+          - MaterialIcon 389.5,180 20×24 rot 180 "expand_more" icon 20px w400 onSurfaceVariant ink 20×24
+        - NotifItem 82,208 330×138
+          - StyledText 82,208 322×21 "Design review at 3 PM" GSF 16px w400 onSurface ink 170.1×21
+          - WrappedLoader 82,233 330×113
+            - StyledText 82,233 330×63 "Starts in 15 minutes. **Bring the panel sketches** and the colour notes from last week." GSF 16px w400 onSurfaceVariant ink 330×63
+            - NotifActions 82,308 330×38
+              - IconButton 374,308 38×38 r19 t.surfaceContainerHighest
+                - MaterialIcon 381,313 24×29 "content_copy" icon 24px w400 onSurfaceVariant ink 24×29 FILL 1
+              - TextButton 249,308 121×38 r19 t.surfaceContainerHighest
+                - StyledText 261,316 97×21 "Snooze" GSF 16px w400 onSurfaceVariant ink 57.1×21 centred
+              - IconButton 82,308 38×38 r19 t.surfaceContainerHighest
+                - MaterialIcon 89,313 24×29 "close" icon 24px w400 onSurfaceVariant ink 24×29 FILL 1
+              - TextButton 124,308 121×38 r19 t.surfaceContainerHighest
+                - StyledText 136,316 97×21 "Join" GSF 16px w400 onSurfaceVariant ink 32.9×21 centred
+    - NotifGroupCard 16,6 408×149 r16 secondaryContainer
+      - NotifAvatar 28,18 42×42
+        - MaterialShapeItem 28,18 42×42 shape SoftBurst primary
+        - MaterialIcon 37,25 24×29 "power" icon 24px w400 onPrimary ink 24×29
+      - Column 82,18 330×125
+        - NotifGroupHeader 82,18 330×25
+          - StyledText 82,20 256.2×21 "Battery" GSF 16px w400 onSurfaceVariant ink 56.5×21
+          - StyledText 346.2,20 32.8×21 "now" GSF 16px w400 secondary ink 32.8×21
+          - MaterialIcon 389.5,19 20×24 rot 180 "expand_more" icon 20px w400 onSurfaceVariant ink 20×24
+        - NotifItem 82,47 330×96
+          - StyledText 82,47 322×21 "Battery is low" GSF 16px w400 onSecondaryContainer ink 103.5×21
+          - WrappedLoader 82,72 330×71
+            - StyledText 82,72 330×21 "Plug in a charger soon." GSF 16px w400 secondary ink 330×21
+            - NotifActions 82,105 330×38
+              - IconButton 82,105 163×38 r19 secondary
+                - MaterialIcon 152,110 24×29 "close" icon 24px w400 onSecondary ink 24×29 FILL 1
+              - IconButton 249,105 163×38 r19 secondary
+                - MaterialIcon 319,110 24×29 "content_copy" icon 24px w400 onSecondary ink 24×29 FILL 1

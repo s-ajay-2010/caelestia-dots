@@ -1,0 +1,23 @@
+# Never commit credentials, even by accident
+client_secret*.json
+*token*.json
+# (design tokens, not a credential)
+!/reference/tokens.json
+*.jks
+*.password
+*.pem
+*.key
+.wakatime.cfg
+.env*
+hosts.yml
+
+# Runtime noise
+__pycache__/
+*.db
+*.db-*
+*.sqlite
+recents.json
+session.json
+
+# Local wallpapers (not distributed)
+wallpapers/

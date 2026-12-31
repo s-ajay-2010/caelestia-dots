@@ -1,0 +1,137 @@
+- Wrapper 0,0 871×528
+  - Content 0,0 871×528
+    - Tabs 16,6 839×64
+      - CustomMouseArea 715,11 140×50
+        - MaterialIcon 773,11 24×29 "rate_review" icon 24px w400 onSurfaceVariant ink 24×29
+        - StyledText 754,40 62.5×21 "Reviews" GSF 16px w400 onSurfaceVariant ink 62.5×21
+      - CustomMouseArea 575,11 140×50
+        - MaterialIcon 633,11 24×29 "timer" icon 24px w400 onSurfaceVariant ink 24×29
+        - StyledText 603,40 83.1×21 "Hackatime" GSF 16px w400 onSurfaceVariant ink 83.1×21
+      - CustomMouseArea 436,11 139×50
+        - MaterialIcon 494,11 24×29 "cloud" icon 24px w400 onSurfaceVariant ink 24×29
+        - StyledText 473,40 65.9×21 "Weather" GSF 16px w400 onSurfaceVariant ink 65.9×21
+      - CustomMouseArea 16,11 140×50
+        - MaterialIcon 74,11 24×29 "dashboard" icon 24px w400 primary ink 24×29 FILL 1
+        - StyledText 43,40 85.6×21 "Dashboard" GSF 16px w400 primary ink 85.6×21
+      - CustomMouseArea 296,11 140×50
+        - MaterialIcon 354,11 24×29 "speed" icon 24px w400 onSurfaceVariant ink 24×29
+        - StyledText 315,40 101.2×21 "Performance" GSF 16px w400 onSurfaceVariant ink 101.2×21
+      - CustomMouseArea 156,11 140×50
+        - MaterialIcon 214,11 24×29 "queue_music" icon 24px w400 onSurfaceVariant ink 24×29
+        - StyledText 202,40 48.3×21 "Media" GSF 16px w400 onSurfaceVariant ink 48.3×21
+      - StyledRect 43.1,66 85.6×6 r3 primary
+      - StyledRect 16,69 839×1 r0 outlineVariant
+    - Dash 16,86 839×426
+      - Rect 655,86 200×426 r56 t.surfaceContainer
+        - Media 655,86 200×426
+          - AnimatedImage 687,412 136×84
+          - StyledText 671,296 168×21 "No media" GSF 16px w400 outline ink 75×21 centred
+          - IconButton 671,358 46×46 r23 onSurface 10%
+            - MaterialIcon 682,367 24×29 "skip_previous" icon 24px w400 onSurface 38% ink 24×29 FILL 1
+          - IconButton 721,358 68×46 r23 onSurface 10%
+            - MaterialIcon 743,367 24×29 "play_arrow" icon 24px w400 onSurface 38% ink 24×29 FILL 1
+          - IconButton 793,358 46×46 r23 onSurface 10%
+            - MaterialIcon 804,367 24×29 "skip_next" icon 24px w400 onSurface 38% ink 24×29 FILL 1
+          - StyledText 671,325 168×21 "No media" GSF 16px w400 secondary ink 75×21 centred
+          - StyledText 671,264 168×24 "No media" GSF 19px w500 primary ink 88.6×24 centred
+          - MultiEffect 689,120 132×132
+          - CircularProgress 669,100 172×172
+            - WavyLine 666,97 178×178 primary
+            - StyledRect 833,184 4×4 r2 primary
+          - CoverArt 689,120 132×132
+            - MaterialShapeItem 689,120 132×132 rot 360 shape Cookie12Sided #4b484b
+            - MaterialIcon 724,149 62×74 "art_track" icon 61px w400 onSurfaceVariant ink 62×74
+      - Rect 138,210 505×302 r28 t.surfaceContainer
+        - Calendar 138,210 505×302
+          - IconButton 154,226 40×40
+            - MaterialIcon 164,235 20×24 "chevron_left" icon 20px w700 onSurfaceVariant ink 20×24 FILL 1
+          - StyledText 317,234 147.1×24 "December 2026" GSF 19px w500 primary ink 147.1×24
+          - IconButton 587,226 40×40
+            - MaterialIcon 597,235 20×24 "chevron_right" icon 20px w700 onSurfaceVariant ink 20×24 FILL 1
+          - DayOfWeekRow 154,270 473×33
+            - StyledText 564.6,276 62.4×21 "Sat" GSF 16px w500 tertiary ink 25.7×21 centred
+            - StyledText 496.1,276 62.4×21 "Fri" GSF 16px w500 onSurface ink 20.2×21 centred
+            - StyledText 427.7,276 62.4×21 "Thu" GSF 16px w500 onSurface ink 29.9×21 centred
+            - StyledText 359.3,276 62.4×21 "Wed" GSF 16px w500 onSurface ink 35.6×21 centred
+            - StyledText 154,276 62.4×21 "Sun" GSF 16px w500 tertiary ink 30×21 centred
+            - StyledText 290.9,276 62.4×21 "Tue" GSF 16px w500 onSurface ink 28.4×21 centred
+            - StyledText 222.4,276 62.4×21 "Mon" GSF 16px w500 onSurface ink 35.8×21 centred
+          - MonthGrid 154,307 473×189
+            - StyledText 178,439 18.4×21 "27" GSF 16px w400 tertiary ink 18.4×21
+            - StyledText 314,439 18.4×21 "29" GSF 16px w400 onSurfaceVariant ink 18.4×21
+            - StyledText 246,439 18.3×21 "28" GSF 16px w400 onSurfaceVariant ink 18.3×21
+            - StyledText 586,407 18.4×21 "26" GSF 16px w400 tertiary ink 18.4×21
+            - StyledText 247,407 15.3×21 "21" GSF 16px w400 onSurfaceVariant ink 15.3×21
+            - StyledText 518,407 18.1×21 "25" GSF 16px w400 onSurfaceVariant ink 18.1×21
+            - StyledText 314,407 17.9×21 "22" GSF 16px w400 onSurfaceVariant ink 17.9×21
+            - StyledText 450,407 18.3×21 "24" GSF 16px w400 onSurfaceVariant ink 18.3×21
+            - StyledText 382,407 18×21 "23" GSF 16px w400 onSurfaceVariant ink 18×21
+            - Item 358,435 65×29
+              - StyledText 381,439 20×21 "30" GSF 16px w400 onSurfaceVariant ink 20×21
+              - StyledRect 389,459 4×4 r2 onPrimary
+            - StyledText 451,439 15.5×21 "31" GSF 16px w400 onSurfaceVariant ink 15.5×21
+            - StyledText 454,471 9.4×21 "7" GSF 16px w400 onSurfaceVariant ink 9.4×21 opacity 40%
+            - StyledText 590,471 9.5×21 "9" GSF 16px w400 tertiary ink 9.5×21 opacity 40%
+            - StyledText 522,471 9.3×21 "8" GSF 16px w400 onSurfaceVariant ink 9.3×21 opacity 40%
+            - StyledText 386,471 9.5×21 "6" GSF 16px w400 onSurfaceVariant ink 9.5×21 opacity 40%
+            - StyledText 524,439 6.4×21 "1" GSF 16px w400 onSurfaceVariant ink 6.4×21 opacity 40%
+            - StyledText 318,471 9.2×21 "5" GSF 16px w400 onSurfaceVariant ink 9.2×21 opacity 40%
+            - StyledText 591,439 9×21 "2" GSF 16px w400 tertiary ink 9×21 opacity 40%
+            - StyledText 250,471 9.6×21 "4" GSF 16px w400 onSurfaceVariant ink 9.6×21 opacity 40%
+            - StyledText 182,471 9.1×21 "3" GSF 16px w400 tertiary ink 9.1×21 opacity 40%
+            - StyledText 177,407 19.9×21 "20" GSF 16px w400 tertiary ink 19.9×21
+            - StyledText 587,375 15.8×21 "19" GSF 16px w400 tertiary ink 15.8×21
+            - StyledText 590,311 9.2×21 "5" GSF 16px w400 tertiary ink 9.2×21
+            - StyledText 250,343 9.4×21 "7" GSF 16px w400 onSurfaceVariant ink 9.4×21
+            - StyledText 182,343 9.5×21 "6" GSF 16px w400 tertiary ink 9.5×21
+            - StyledText 522,311 9.6×21 "4" GSF 16px w400 onSurfaceVariant ink 9.6×21
+            - StyledText 178,311 18.4×21 "29" GSF 16px w400 tertiary ink 18.4×21 opacity 40%
+            - StyledText 454,311 9.1×21 "3" GSF 16px w400 onSurfaceVariant ink 9.1×21
+            - StyledText 245,311 20×21 "30" GSF 16px w400 onSurfaceVariant ink 20×21 opacity 40%
+            - StyledText 387,311 9×21 "2" GSF 16px w400 onSurfaceVariant ink 9×21
+            - StyledText 320,311 6.4×21 "1" GSF 16px w400 onSurfaceVariant ink 6.4×21
+            - StyledText 318,343 9.3×21 "8" GSF 16px w400 onSurfaceVariant ink 9.3×21
+            - StyledText 386,343 9.5×21 "9" GSF 16px w400 onSurfaceVariant ink 9.5×21
+            - StyledText 383,375 15.8×21 "16" GSF 16px w400 onSurfaceVariant ink 15.8×21
+            - StyledText 519,375 15.7×21 "18" GSF 16px w400 onSurfaceVariant ink 15.7×21
+            - StyledText 451,375 15.8×21 "17" GSF 16px w400 onSurfaceVariant ink 15.8×21
+            - StyledText 315,375 15.6×21 "15" GSF 16px w400 onSurfaceVariant ink 15.6×21
+            - StyledText 450,343 17.3×21 "10" GSF 16px w400 onSurfaceVariant ink 17.3×21
+            - StyledText 247,375 16×21 "14" GSF 16px w400 onSurfaceVariant ink 16×21
+            - StyledText 521,343 12.8×21 "11" GSF 16px w400 onSurfaceVariant ink 12.8×21
+            - StyledText 179,375 15.5×21 "13" GSF 16px w400 tertiary ink 15.5×21
+            - StyledText 587,343 15.3×21 "12" GSF 16px w400 tertiary ink 15.3×21
+          - MaterialShapeItem 372,430 37×37 shape Sunny primary
+            - Colouriser 154,307 473×189
+      - Rect 16,86 275×112 r42 t.surfaceContainer
+        - HackatimeMini 40,86 228×112
+          - CircularProgress 40,110 64×64
+            - WavyLine 40,110 64×64 secondary
+            - StyledRect 54.9,116.4 4×4 r2 secondary
+          - MaterialIcon 56,122 32×39 "timer" icon 32px w400 secondary ink 32×39
+          - StyledText 124,106 144×47 "2h 45m" GSF 37px w600 primary ink 144×47 wdth 110
+          - StyledText 128,157 136.3×21 "Hackatime offline" GSF 16px w400 onSurfaceVariant ink 136.3×21
+      - Rect 303,86 340×112 r28 t.surfaceContainer
+        - ReviewsMini 303,86 340×112
+          - StyledText 331,108 50.3×47 "20" GSF 37px w600 primary ink 50.3×47 wdth 110
+          - StyledText 331,155 119.1×21 "reviews waiting" GSF 16px w400 onSurfaceVariant ink 119.1×21
+          - StyledRect 467,148 160×21
+            - StyledText 467,148 142×21 "Site B" GSF 16px w400 onSurfaceVariant ink 44.3×21
+            - StyledText 617,148 10×21 "3" GSF 16px w600 secondary ink 9.4×21
+          - StyledRect 467,125 160×21
+            - StyledText 467,125 142×21 "Program two" GSF 16px w400 onSurfaceVariant ink 100.7×21
+            - StyledText 617,125 10×21 "5" GSF 16px w600 secondary ink 9.4×21
+          - StyledRect 467,102 160×21
+            - StyledText 467,102 135×21 "Program one" GSF 16px w400 onSurfaceVariant ink 101.2×21
+            - StyledText 610,102 17×21 "12" GSF 16px w600 secondary ink 16.2×21
+          - StyledRect 467,171 160×24
+            - StyledText 467,173 140×21 "Program three" GSF 16px w400 onSurfaceVariant ink 113.1×21
+            - StyledText 615,171 12×24 "✓" GSF 16px w600 tertiary ink 11.9×24
+      - Rect 16,210 110×302 r16 t.surfaceContainer
+        - DateTime 16,210 110×302
+          - StyledText 47,386.8 49×44 "58" Rubik 37px w600 secondary ink 48×44
+          - StyledText 53,431 36×29 "PM" Rubik 24px w600 primary ink 35.6×29
+          - StyledText 52,358 38×40 "•••" Rubik 33px w400 primary ink 37.7×40
+          - StyledText 52,295 38×40 "•••" Rubik 33px w400 primary ink 37.7×40
+          - StyledText 47,262 48×44 "09" Rubik 37px w600 secondary ink 48×44
+          - StyledText 47,323.8 49×44 "50" Rubik 37px w600 secondary ink 48.1×44

@@ -1,0 +1,84 @@
+- Wrapper 0,0 872×667
+  - Content 0,0 872×667
+    - Tabs 16,6 840×64
+      - CustomMouseArea 716,11 140×50
+        - MaterialIcon 774,11 24×29 "rate_review" icon 24px w400 onSurfaceVariant ink 24×29
+        - StyledText 755,40 62.5×21 "Reviews" GSF 16px w400 onSurfaceVariant ink 62.5×21
+      - CustomMouseArea 576,11 140×50
+        - MaterialIcon 634,11 24×29 "timer" icon 24px w400 onSurfaceVariant ink 24×29
+        - StyledText 604,40 83.1×21 "Hackatime" GSF 16px w400 onSurfaceVariant ink 83.1×21
+      - CustomMouseArea 436,11 140×50
+        - MaterialIcon 494,11 24×29 "cloud" icon 24px w400 primary ink 24×29 FILL 1
+        - StyledText 473,40 65.9×21 "Weather" GSF 16px w400 primary ink 65.9×21
+      - CustomMouseArea 16,11 140×50
+        - MaterialIcon 74,11 24×29 "dashboard" icon 24px w400 onSurfaceVariant ink 24×29
+        - StyledText 43,40 85.6×21 "Dashboard" GSF 16px w400 onSurfaceVariant ink 85.6×21
+      - CustomMouseArea 296,11 140×50
+        - MaterialIcon 354,11 24×29 "speed" icon 24px w400 onSurfaceVariant ink 24×29
+        - StyledText 315,40 101.2×21 "Performance" GSF 16px w400 onSurfaceVariant ink 101.2×21
+      - CustomMouseArea 156,11 140×50
+        - MaterialIcon 214,11 24×29 "queue_music" icon 24px w400 onSurfaceVariant ink 24×29
+        - StyledText 202,40 48.3×21 "Media" GSF 16px w400 onSurfaceVariant ink 48.3×21
+      - StyledRect 473,66 65.9×6 r3 primary
+      - StyledRect 16,69 840×1 r0 outlineVariant
+    - WeatherTab 16,86 840×565
+      - StyledText 28,447 134×24 "7-day forecast" GSF 19px w600 onSurface ink 133.6×24
+      - StyledRect 746,483 110×168 r16 t.surfaceContainer
+        - StyledText 769,618 63×21 "75° / 86°" GSF 16px w600 tertiary ink 62.8×21
+        - MaterialIcon 777,552 48×58 "cloud" icon 48px w400 secondary ink 48×58
+        - StyledText 784,495 34×24 "Tue" GSF 19px w600 primary ink 33.6×24
+        - StyledText 780,523 42×21 "Jan 5" GSF 16px w400 onSurfaceVariant ink 41.1×21 opacity 70%
+      - StyledRect 625,483 109×168 r16 t.surfaceContainer
+        - StyledText 649,618 62×21 "76° / 86°" GSF 16px w600 tertiary ink 61.6×21
+        - MaterialIcon 656,552 48×58 "cloud" icon 48px w400 secondary ink 48×58
+        - StyledText 659,495 43×24 "Mon" GSF 19px w600 primary ink 42.5×24
+        - StyledText 659,523 42×21 "Jan 4" GSF 16px w400 onSurfaceVariant ink 41.4×21 opacity 70%
+      - StyledRect 503,483 110×168 r16 t.surfaceContainer
+        - StyledText 526,618 63×21 "77° / 85°" GSF 16px w600 tertiary ink 63×21
+        - MaterialIcon 534,552 48×58 "cloud" icon 48px w400 secondary ink 48×58
+        - StyledText 540,495 36×24 "Sun" GSF 19px w600 primary ink 35.7×24
+        - StyledText 537,523 41×21 "Jan 3" GSF 16px w400 onSurfaceVariant ink 41×21 opacity 70%
+      - StyledRect 381,483 110×168 r16 t.surfaceContainer
+        - StyledText 404,618 63×21 "76° / 84°" GSF 16px w600 tertiary ink 62.3×21
+        - MaterialIcon 412,552 48×58 "cloud" icon 48px w400 secondary ink 48×58
+        - StyledText 420,495 31×24 "Sat" GSF 19px w600 primary ink 30.5×24
+        - StyledText 415,523 41×21 "Jan 2" GSF 16px w400 onSurfaceVariant ink 40.8×21 opacity 70%
+      - StyledRect 16,483 110×168 r16 t.surfaceContainer
+        - StyledText 39,618 64×21 "78° / 84°" GSF 16px w600 tertiary ink 63.7×21
+        - MaterialIcon 47,552 48×58 "rainy" icon 48px w400 secondary ink 48×58
+        - StyledText 43,495 57×24 "Today" GSF 19px w600 primary ink 56.1×24
+        - StyledText 44,523 55×21 "Dec 30" GSF 16px w400 onSurfaceVariant ink 54.8×21 opacity 70%
+      - StyledRect 259,483 110×168 r16 t.surfaceContainer
+        - StyledText 283,618 62×21 "76° / 83°" GSF 16px w600 tertiary ink 61.9×21
+        - MaterialIcon 290,552 48×58 "cloud" icon 48px w400 secondary ink 48×58
+        - StyledText 302,495 25×24 "Fri" GSF 19px w600 primary ink 24.3×24
+        - StyledText 295,523 39×21 "Jan 1" GSF 16px w400 onSurfaceVariant ink 38.3×21 opacity 70%
+      - StyledRect 138,483 109×168 r16 t.surfaceContainer
+        - StyledText 161,618 63×21 "76° / 84°" GSF 16px w600 tertiary ink 62.3×21
+        - MaterialIcon 169,552 48×58 "cloud" icon 48px w400 secondary ink 48×58
+        - StyledText 175,495 36×24 "Thu" GSF 19px w600 primary ink 35.5×24
+        - StyledText 167,523 51×21 "Dec 31" GSF 16px w400 onSurfaceVariant ink 50.3×21 opacity 70%
+      - DetailCard 16,363 272×60 r12 t.surfaceContainer
+        - MaterialIcon 95,373 32×39 "water_drop" icon 32px w400 secondary ink 32×39
+        - StyledText 139,372 70.5×21 "Humidity" GSF 16px w400 onSurface ink 70.5×21 opacity 70%
+        - StyledText 139,393 33.2×21 "85%" GSF 16px w600 onSurface ink 33.2×21
+      - DetailCard 300,363 272×60 r12 t.surfaceContainer
+        - MaterialIcon 379,373 32×39 "thermostat" icon 32px w400 primary ink 32×39
+        - StyledText 423,372 70.1×21 "Feels like" GSF 16px w400 onSurface ink 70.1×21 opacity 70%
+        - StyledText 423,393 34.1×21 "86°F" GSF 16px w600 onSurface ink 34.1×21
+      - DetailCard 584,363 272×60 r12 t.surfaceContainer
+        - MaterialIcon 661,373 32×39 "air" icon 32px w400 tertiary ink 32×39
+        - StyledText 705,372 40×21 "Wind" GSF 16px w400 onSurface ink 40×21 opacity 70%
+        - StyledText 705,393 73.7×21 "11.4 km/h" GSF 16px w600 onSurface ink 73.7×21
+      - StyledText 32,86 145.2×47 "City" GSF 37px w600 onSurface ink 145.2×47
+      - StyledText 32,137 204.4×21 "Wednesday, December 30" GSF 16px w400 onSurfaceVariant ink 204.4×21
+      - MaterialIcon 578,93 48×58 "wb_twilight" icon 48px w400 tertiary ink 48×58
+      - StyledText 634,93 57.5×21 "Sunrise" GSF 16px w400 onSurfaceVariant ink 57.5×21
+      - StyledText 634,114 66.3×21 "6:30 AM" GSF 16px w600 onSurface ink 66.3×21
+      - MaterialIcon 720.3,93 48×58 "bedtime" icon 48px w400 tertiary ink 48×58
+      - StyledText 776.3,93 53.2×21 "Sunset" GSF 16px w400 onSurfaceVariant ink 53.2×21
+      - StyledText 776.3,114 63×21 "5:52 PM" GSF 16px w600 onSurface ink 63×21
+      - StyledRect 16,170 840×181 r56 t.surfaceContainer
+        - MaterialIcon 280,174 144×173 "clear_day" icon 144px w400 secondary ink 144×173
+        - StyledText 444,206 147×94 "79°F" GSF 75px w500 primary ink 146.5×94
+        - StyledText 448,292 49×24 "Clear" GSF 19px w400 onSurfaceVariant ink 48.3×24

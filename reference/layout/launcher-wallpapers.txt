@@ -1,0 +1,40 @@
+- Wrapper 0,0 1272×287
+  - Content 0,0 1272×287
+    - WallpaperList 16,16 1240×200
+      - WallpaperItem 18.4,31.8 304×210.5 scale 0.8
+        - StyledText 37.6,173.8 256×21 "aurora_v02.png" GSF 16px w500 onSurface ink 127.3×21 centred
+        - ClipRect 28,44.6 280×157.5 r16 t.surfaceContainer
+          - MaterialIcon 101.6,61.4 96×116 "image" icon 96px w600 #a9a3ac 40% ink 96×116
+          - Image 24.8,43.8 288×160
+          - RoundedMask 28,44.6 280×157.5 t.surfaceContainer
+      - WallpaperItem 1010.4,31.8 304×210.5 scale 0.8
+        - StyledText 1029.6,173.8 256×21 "abstract.jpg" GSF 16px w500 onSurface ink 96.6×21 centred
+        - ClipRect 1020,44.6 280×157.5 r16 t.surfaceContainer
+          - MaterialIcon 1093.6,61.4 96×116 "image" icon 96px w600 #a9a3ac 40% ink 96×116
+          - Image 1016.8,43.8 288×160
+          - RoundedMask 1020,44.6 280×157.5 t.surfaceContainer
+      - WallpaperItem 266.4,31.8 304×210.5 scale 0.8
+        - StyledText 285.6,173.8 256×21 "autumn_leaves.jpg" GSF 16px w500 onSurface ink 150.6×21 centred
+        - ClipRect 276,44.6 280×157.5 r16 t.surfaceContainer
+          - MaterialIcon 349.6,61.4 96×116 "image" icon 96px w600 #a9a3ac 40% ink 96×116
+          - Image 272.8,43.8 288×160
+          - RoundedMask 276,44.6 280×157.5 t.surfaceContainer
+      - WallpaperItem 762.4,31.8 304×210.5 scale 0.8
+        - StyledText 781.6,173.8 256×21 "4k-keyboard.jpg" GSF 16px w500 onSurface ink 130×21 centred
+        - ClipRect 772,44.6 280×157.5 r16 t.surfaceContainer
+          - MaterialIcon 845.6,61.4 96×116 "image" icon 96px w600 #a9a3ac 40% ink 96×116
+          - Image 768.8,43.8 288×160
+          - RoundedMask 772,44.6 280×157.5 t.surfaceContainer
+      - WallpaperItem 484,10.8 304×210.5
+        - StyledText 508,188.3 256×21 "snep-1.jpg" GSF 16px w500 onSurface ink 81.1×21 centred
+        - ClipRect 496,26.8 280×157.5 r16 t.surfaceContainer
+          - MaterialIcon 588,47.8 96×116 "image" icon 96px w600 #a9a3ac 40% ink 96×116
+          - Image 492,25.8 288×160
+          - RoundedMask 496,26.8 280×157.5 t.surfaceContainer
+        - Elevation 496,26.8 280×157.5 r16 #000000 70%
+    - SearchBar 16,232 1240×49 ">wallpaper" GSF 16px w400 onSurface ink 89.7×21
+      - StyledRect 16,232 1240×49 r24.5 t.surfaceContainer
+      - IconButton 1210,240 34×34
+        - MaterialIcon 1215,243 24×29 "clear" icon 24px w400 onSurfaceVariant ink 24×29 FILL 1
+      - MaterialIcon 32,244 21×26 "search" icon 21px w400 onSurfaceVariant ink 21×26
+      - TextCursor 154.7,246 1.5×21 r0.8 primary

@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Open a URL in Brave Origin, switching to an existing tab if one is open (via the
+Dashboard Tab Focus extension), then focus the Brave window. Falls back to a new tab."""
+import os, socket, subprocess, sys, time
+
+url = sys.argv[1]
+sock = os.path.join(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"), "brave-tab-focus.sock")
+done = False
+try:
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    s.settimeout(4)
+    s.connect(sock)
+    s.sendall(url.encode() + b"\n")
+    done = s.recv(64).decode().strip() in ("focused", "opened")
+except OSError:
+    pass
+if not done:
+    subprocess.run(["brave-origin-beta", url])
+time.sleep(0.2)
+subprocess.run(["hyprctl", "dispatch", "focuswindow", "class:brave-origin-beta"], stdout=subprocess.DEVNULL)

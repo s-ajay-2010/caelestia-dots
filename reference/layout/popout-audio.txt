@@ -1,0 +1,36 @@
+- Wrapper 0,0 352×510
+  - AudioPopout 16,16 320×478
+    - StyledRadioButton 16,277 320×21
+      - Rectangle 16,278 20×20 r10 transparent border 2 onSurfaceVariant
+      - StyledText 48,277 288×21 "Microphone" GSF 16px w400 onSurface ink 285.4×21 elided
+    - IconTextButton 16,451 320×31 r15.5 primaryContainer
+      - MaterialIcon 107,455 19×23 "settings" icon 19px w400 onPrimaryContainer ink 19×23
+      - StyledText 134,457 110×21 "Open settings" GSF 16px w400 onPrimaryContainer ink 109.6×21
+    - StyledRadioButton 16,310 320×21
+      - Rectangle 16,311 20×20 r10 transparent border 2 primary
+        - StyledRect 22,317 8×8 r4 primary
+      - StyledText 48,310 288×21 "Microphone" GSF 16px w400 onSurface ink 285.4×21 elided
+    - StyledText 16,355 129×24 "Volume (60%)" GSF 19px w500 onSurface ink 128.2×24
+    - StyledSlider 16,391 320×36
+      - StyledRect 16,391 184.8×36 r[12 2 2 12] primary
+      - StyledRect 204.8,387 4×43.2 r2 primary
+      - StyledRect 212.8,391 123.2×36 r[2 12 12 2] secondaryContainer
+      - StyledRect 328,407 4×4 r2 primary
+    - StyledRadioButton 16,244 320×21
+      - Rectangle 16,245 20×20 r10 transparent border 2 onSurfaceVariant
+      - StyledText 48,244 288×21 "USB microphone" GSF 16px w400 onSurface ink 94.2×21
+    - StyledText 16,28 133×24 "Output device" GSF 19px w500 onSurface ink 132.5×24
+    - StyledRadioButton 16,64 320×21
+      - Rectangle 16,65 20×20 r10 transparent border 2 onSurfaceVariant
+      - StyledText 48,64 288×21 "DisplayPort 3 Output" GSF 16px w400 onSurface ink 285.4×21 elided
+    - StyledText 16,208 115×24 "Input device" GSF 19px w500 onSurface ink 114.5×24
+    - StyledRadioButton 16,97 320×21
+      - Rectangle 16,98 20×20 r10 transparent border 2 onSurfaceVariant
+      - StyledText 48,97 288×21 "DisplayPort 2 Output" GSF 16px w400 onSurface ink 285.4×21 elided
+    - StyledRadioButton 16,163 320×21
+      - Rectangle 16,164 20×20 r10 transparent border 2 primary
+        - StyledRect 22,170 8×8 r4 primary
+      - StyledText 48,163 288×21 "Speaker" GSF 16px w400 onSurface ink 285.4×21 elided
+    - StyledRadioButton 16,130 320×21
+      - Rectangle 16,131 20×20 r10 transparent border 2 onSurfaceVariant
+      - StyledText 48,130 288×21 "DisplayPort 1 Output" GSF 16px w400 onSurface ink 285.4×21 elided

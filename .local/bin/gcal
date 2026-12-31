@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Google Calendar + Tasks helper for the Caelestia dashboard calendar.
+
+  gcal auth                         sign in once (opens Brave Origin); needs the OAuth client file below
+  gcal sync                         write ~/.cache/gcal.json (events + tasks, last month → +2 months)
+  gcal add-event DATE TITLE [HH:MM HH:MM]   add an event (all-day if no times), then sync
+  gcal add-task DATE TITLE          add a Google Task due that day, then sync
+  gcal delete-event CAL_ID EVENT_ID delete an event (one occurrence if recurring), then sync
+  gcal delete-task LIST_ID TASK_ID  delete a Google Task, then sync
+
+Files:
+  ~/.config/caelestia/gcal/client_secret.json   OAuth "Desktop app" client from Google Cloud (you create it)
+  ~/.local/state/caelestia/gcal-token.json      your refresh token (mode 600, never printed)
+"""
+import base64, datetime as dt, hashlib, http.server, json, os, secrets, subprocess, sys, threading
+import urllib.error, urllib.parse, urllib.request
+
+CLIENT = os.path.expanduser("~/.config/caelestia/gcal/client_secret.json")
+TOKEN = os.path.expanduser("~/.local/state/caelestia/gcal-token.json")
+CACHE = os.path.expanduser("~/.cache/gcal.json")
+SCOPES = " ".join([
+    "https://www.googleapis.com/auth/calendar.readonly",  # list your calendars and events
+    "https://www.googleapis.com/auth/calendar.events",    # add events
+    "https://www.googleapis.com/auth/tasks",              # read and add tasks
+])
+CAL = "https://www.googleapis.com/calendar/v3"
+TASKS = "https://tasks.googleapis.com/tasks/v1"
+
+
+def client():
+    if not os.path.exists(CLIENT):
+        raise SystemExit(f"missing OAuth client file: {CLIENT}")
+    d = json.load(open(CLIENT))
+    return d.get("installed") or d.get("web")
+
+
+def save_token(tok):
+    os.makedirs(os.path.dirname(TOKEN), exist_ok=True)
+    fd = os.open(TOKEN, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        json.dump(tok, f)
+
+
+def post_form(url, data):
+    req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode(), method="POST")
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.load(r)
+
+
+def auth():
+    c = client()
+    verifier = secrets.token_urlsafe(64)
+    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+    state = secrets.token_urlsafe(16)
+    result = {}
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            if q.get("state", [""])[0] == state:
+                result.update(code=q.get("code", [None])[0], error=q.get("error", [None])[0])
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html")
+            self.end_headers()
+            self.wfile.write(b"<h2>Done - you can close this tab and go back to the dashboard.</h2>")
+
+        def log_message(self, *a):
+            pass
+
+    srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+    redirect = f"http://127.0.0.1:{srv.server_port}"
+    url = "https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode({
+        "client_id": c["client_id"], "redirect_uri": redirect, "response_type": "code", "scope": SCOPES,
+        "code_challenge": challenge, "code_challenge_method": "S256", "state": state,
+        "access_type": "offline", "prompt": "consent",
+    })
+    subprocess.Popen(["brave-origin-beta", url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print("Opened Google sign-in in Brave Origin. If it didn't open, visit:\n" + url)
+    t = threading.Thread(target=lambda: [srv.handle_request() for _ in range(5) if not result])
+    t.start()
+    t.join(300)
+    srv.server_close()
+    if not result.get("code"):
+        raise SystemExit(f"sign-in failed: {result.get('error') or 'timed out'}")
+    tok = post_form("https://oauth2.googleapis.com/token", {
+        "client_id": c["client_id"], "client_secret": c.get("client_secret", ""), "code": result["code"],
+        "code_verifier": verifier, "grant_type": "authorization_code", "redirect_uri": redirect,
+    })
+    tok["expires_at"] = dt.datetime.now().timestamp() + tok.get("expires_in", 3600) - 60
+    save_token(tok)
+    print("Signed in. Syncing…")
+    sync()
+
+
+def access_token():
+    if not os.path.exists(TOKEN):
+        raise RuntimeError("not signed in — run: gcal auth")
+    tok = json.load(open(TOKEN))
+    if tok.get("expires_at", 0) > dt.datetime.now().timestamp():
+        return tok["access_token"]
+    c = client()
+    new = post_form("https://oauth2.googleapis.com/token", {
+        "client_id": c["client_id"], "client_secret": c.get("client_secret", ""),
+        "refresh_token": tok["refresh_token"], "grant_type": "refresh_token",
+    })
+    tok.update(access_token=new["access_token"], expires_at=dt.datetime.now().timestamp() + new.get("expires_in", 3600) - 60)
+    save_token(tok)
+    return tok["access_token"]
+
+
+def api(url, params=None, body=None, method=None):
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None,
+                                 method=method or ("POST" if body is not None else "GET"),
+                                 headers={"Authorization": "Bearer " + access_token(), "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        data = r.read()
+        return json.loads(data) if data else {}
+
+
+def paged(url, params, key="items"):
+    out, token = [], None
+    while True:
+        p = dict(params)
+        if token:
+            p["pageToken"] = token
+        d = api(url, p)
+        out += d.get(key, [])
+        token = d.get("nextPageToken")
+        if not token:
+            return out
+
+
+def local(s):
+    return dt.datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone()
+
+
+def sync():
+    today = dt.date.today()
+    start = (today.replace(day=1) - dt.timedelta(days=1)).replace(day=1)
+    end = (today.replace(day=28) + dt.timedelta(days=70)).replace(day=1)
+    tz = dt.datetime.now().astimezone().tzinfo
+    t0 = dt.datetime.combine(start, dt.time(), tz).isoformat()
+    t1 = dt.datetime.combine(end, dt.time(), tz).isoformat()
+    days = {}
+
+    def add(day, item):
+        days.setdefault(day, []).append(item)
+
+    try:
+        cals = [c for c in paged(f"{CAL}/users/me/calendarList", {"minAccessRole": "reader"}) if c.get("selected", True)]
+        for c in cals:
+            evs = paged(f"{CAL}/calendars/{urllib.parse.quote(c['id'])}/events",
+                        {"timeMin": t0, "timeMax": t1, "singleEvents": "true", "orderBy": "startTime", "maxResults": 250})
+            for e in evs:
+                if e.get("status") == "cancelled":
+                    continue
+                base = {"kind": "event", "title": e.get("summary") or "(no title)", "calendar": c.get("summary", ""),
+                        "color": c.get("backgroundColor", "#888888"), "link": e.get("htmlLink", ""),
+                        "id": e["id"], "calId": c["id"], "canEdit": c.get("accessRole") in ("owner", "writer"),
+                        "recurring": bool(e.get("recurringEventId"))}
+                if "date" in e.get("start", {}):  # all-day, possibly multi-day
+                    d = dt.date.fromisoformat(e["start"]["date"])
+                    last = dt.date.fromisoformat(e["end"]["date"])
+                    while d < last:
+                        add(d.isoformat(), {**base, "allDay": True})
+                        d += dt.timedelta(days=1)
+                else:
+                    s, f = local(e["start"]["dateTime"]), local(e["end"]["dateTime"])
+                    add(s.date().isoformat(), {**base, "allDay": False, "start": s.strftime("%H:%M"), "end": f.strftime("%H:%M"),
+                                               "startMin": s.hour * 60 + s.minute, "endMin": (f.hour * 60 + f.minute) if f.date() == s.date() else 1440})
+
+        for tl in paged(f"{TASKS}/users/@me/lists", {}):
+            for t in paged(f"{TASKS}/lists/{tl['id']}/tasks", {"showCompleted": "true", "showHidden": "false", "maxResults": 100}):
+                if not t.get("due"):
+                    continue
+                day = t["due"][:10]  # Google stores task due dates as midnight UTC of that day
+                if start.isoformat() <= day < end.isoformat():
+                    add(day, {"kind": "task", "title": t.get("title") or "(no title)", "calendar": tl.get("title", "Tasks"),
+                              "done": t.get("status") == "completed", "allDay": True, "color": "", "link": t.get("webViewLink", ""),
+                              "id": t["id"], "listId": tl["id"], "canEdit": True})
+        err = None
+    except Exception as e:
+        err = str(e) if not isinstance(e, urllib.error.HTTPError) else f"Google API error {e.code}"
+        if os.path.exists(CACHE):  # keep last good data, just flag the error
+            old = json.load(open(CACHE))
+            days = old.get("days", {})
+
+    for v in days.values():
+        v.sort(key=lambda i: (not i.get("allDay"), i.get("startMin", 0), i["kind"] != "task", i["title"].lower()))
+    out = {"updated": dt.datetime.now().isoformat(timespec="minutes"), "error": err, "days": days}
+    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+    with open(CACHE + ".tmp", "w") as f:
+        json.dump(out, f)
+    os.replace(CACHE + ".tmp", CACHE)
+    if err:
+        print("sync error:", err, file=sys.stderr)
+
+
+def add_event(date, title, start=None, end=None):
+    d = dt.date.fromisoformat(date)
+    if start:
+        tz = dt.datetime.now().astimezone().tzinfo
+        s = dt.datetime.combine(d, dt.time.fromisoformat(start), tz)
+        f = dt.datetime.combine(d, dt.time.fromisoformat(end), tz) if end else s + dt.timedelta(hours=1)
+        body = {"summary": title, "start": {"dateTime": s.isoformat()}, "end": {"dateTime": f.isoformat()}}
+    else:
+        body = {"summary": title, "start": {"date": d.isoformat()}, "end": {"date": (d + dt.timedelta(days=1)).isoformat()}}
+    api(f"{CAL}/calendars/primary/events", body=body)
+    sync()
+
+
+def add_task(date, title):
+    lists = paged(f"{TASKS}/users/@me/lists", {})
+    if not lists:
+        raise SystemExit("no task lists")
+    api(f"{TASKS}/lists/{lists[0]['id']}/tasks", body={"title": title, "due": f"{date}T00:00:00.000Z"})
+    sync()
+
+
+def delete_event(cal_id, event_id):
+    # Deletes this one occurrence for recurring events (event_id is the instance id)
+    api(f"{CAL}/calendars/{urllib.parse.quote(cal_id)}/events/{urllib.parse.quote(event_id)}", method="DELETE")
+    sync()
+
+
+def delete_task(list_id, task_id):
+    api(f"{TASKS}/lists/{urllib.parse.quote(list_id)}/tasks/{urllib.parse.quote(task_id)}", method="DELETE")
+    sync()
+
+
+if __name__ == "__main__":
+    cmd, args = (sys.argv[1] if len(sys.argv) > 1 else "sync"), sys.argv[2:]
+    if cmd == "auth":
+        auth()
+    elif cmd == "sync":
+        sync()
+    elif cmd == "add-event":
+        add_event(*args)
+    elif cmd == "add-task":
+        add_task(*args)
+    elif cmd == "delete-event":
+        delete_event(*args)
+    elif cmd == "delete-task":
+        delete_task(*args)
+    else:
+        print(__doc__)

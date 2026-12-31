@@ -1,0 +1,4 @@
+- Wrapper 0,0 179×82
+  - LockStatus 16,16 147×50
+    - StyledText 16,16 147×21 "Caps lock disabled" GSF 16px w400 onSurface ink 146.2×21
+    - StyledText 16,45 144×21 "Num lock disabled" GSF 16px w400 onSurface ink 143.4×21

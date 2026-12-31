@@ -1,0 +1,8 @@
+# ############# Themes #############
+export QT_QPA_PLATFORMTHEME='qtengine'
+export QT_WAYLAND_DISABLE_WINDOWDECORATION='1'
+export QT_AUTO_SCREEN_SCALE_FACTOR='1'
+
+
+# Video decoding (Intel GPU: route VDPAU through VA-API)
+export VDPAU_DRIVER='va_gl'

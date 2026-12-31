@@ -1,0 +1,52 @@
+- FolderContents 230,69 1270×662
+  - VerticalFadeFlickable 242,81 1238×638
+    - StyledText 826,181 124×21 "cover.jpg" GSF 16px w400 onSurface ink 71.1×21 centred
+    - Image 846,93 84×84
+    - StyledText 970,181 124×21 "readme.md" GSF 16px w400 onSurface ink 90.4×21 centred
+    - Image 990,93 84×84
+    - StyledText 682,181 124×21 "budget.csv" GSF 16px w400 onSurface ink 86.7×21 centred
+    - Image 702,93 84×84
+    - StyledText 394,181 124×21 "Notes" GSF 16px w400 onSurface ink 46.3×21 centred
+    - Image 414,93 84×84
+    - StyledText 250,181 124×21 "Invoices" GSF 16px w400 onSurface ink 63.5×21 centred
+    - Image 270,93 84×84
+    - StyledText 538,181 124×21 "Projects" GSF 16px w400 onSurface ink 63.5×21 centred
+    - Image 558,93 84×84
+- DialogButtons 230,731 1270×69
+  - StyledRect 230,743 1054×45 r22.5 t.surfaceContainerHigh
+    - StyledText 246,755 1022×21 "No selected file" GSF 16px w400 onSurface ink 121×21
+  - TextButton 1296,743 93.9×45 r22.5 onSurface 10%
+    - StyledText 1319,755 48.3×21 "Select" GSF 16px w400 onSurface 38% ink 48.3×21
+  - TextButton 1394,743 93.9×45 r22.5 secondaryContainer
+    - StyledText 1414,755 53.9×21 "Cancel" GSF 16px w400 onSecondaryContainer ink 53.9×21
+- HeaderBar 230,0 1270×69
+  - NavButton 1443,12 45×45 r22.5 secondaryContainer
+    - MaterialIcon 1454,21 24×29 "visibility" icon 24px w400 onSecondaryContainer ink 24×29
+  - StyledRect 316,12 1119×45 r22.5 t.surfaceContainerHigh
+    - StyledText 1381.3,24 88.9×21 "folder" GSF 16px w500 onSurfaceVariant ink 88.9×21
+    - TextButton 1490.2,16 123.9×37 r18.5 primaryContainer
+      - StyledText 1506.2,24 91.9×21 "Documents" GSF 16px w500 onPrimaryContainer ink 91.9×21
+    - StyledText 1255.6,24 89.7×21 "folder" GSF 16px w500 onSurfaceVariant ink 89.7×21
+    - StyledText 903.3,24 316.3×21 "folder" GSF 16px w500 onSurfaceVariant ink 316.3×21
+    - StyledText 336,24 32.7×21 "folder" GSF 16px w500 onSurfaceVariant ink 32.7×21
+    - StyledText 539.7,24 327.5×21 "folder" GSF 16px w500 onSurfaceVariant ink 327.5×21
+    - StyledText 404.7,24 99×21 "folder" GSF 16px w500 onSurfaceVariant ink 99×21
+  - MaterialIcon 237,21 24×29 "arrow_back" icon 24px w400 onSurface 38% ink 24×29 FILL 1
+  - MaterialIcon 277,20 24×29 "arrow_upward" icon 24px w400 onSurfaceVariant ink 24×29 FILL 1
+- Sidebar 0,0 230×800
+  - MaterialIcon 28,354 24×29 "image" icon 24px w400 onSurfaceVariant ink 24×29
+  - StyledText 64,358 138×21 "Pictures" GSF 16px w400 onSurface ink 63×21
+  - MaterialIcon 28,297 24×29 "music_note" icon 24px w400 onSurfaceVariant ink 24×29
+  - StyledText 64,301 138×21 "Music" GSF 16px w400 onSurface ink 45.6×21
+  - MaterialIcon 28,411 24×29 "video_library" icon 24px w400 onSurfaceVariant ink 24×29
+  - StyledText 64,415 138×21 "Videos" GSF 16px w400 onSurface ink 53.4×21
+  - MaterialIcon 28,240 24×29 "file_download" icon 24px w400 onSurfaceVariant ink 24×29
+  - StyledText 64,244 138×21 "Downloads" GSF 16px w400 onSurface ink 86.7×21
+  - Place 12,171 206×53 r26.5 secondaryContainer
+    - MaterialIcon 28,183 24×29 "description" icon 24px w400 onSecondaryContainer ink 24×29 FILL 1
+    - StyledText 64,187 138×21 "Documents" GSF 16px w400 onSecondaryContainer ink 90.1×21
+  - StyledText 93,14 45×27 "Files" GSF 21px w500 onSurface ink 44.6×27
+  - MaterialIcon 28,126 24×29 "desktop_windows" icon 24px w400 onSurfaceVariant ink 24×29
+  - StyledText 64,130 138×21 "Desktop" GSF 16px w400 onSurface ink 65.6×21
+  - MaterialIcon 28,69 24×29 "home" icon 24px w400 onSurfaceVariant ink 24×29
+  - StyledText 64,73 138×21 "Home" GSF 16px w400 onSurface ink 47.1×21

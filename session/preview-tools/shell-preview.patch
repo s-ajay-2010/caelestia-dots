@@ -1,0 +1,93 @@
+--- a/modules/dashboard/dash/Calendar.qml
++++ b/modules/dashboard/dash/Calendar.qml
+@@ -38,7 +38,7 @@
+     }
+ 
+     // Day view: click a date → month fades out, day view grows from that cell
+-    property bool dayOpen: false
++    property bool dayOpen: Preview.dayOpen
+     readonly property bool dayViewEnabled: Tweaks.cfg.calendarDayView
+ 
+     onDayViewEnabledChanged: if (!dayViewEnabled)
+--- a/modules/drawers/ContentWindow.qml
++++ b/modules/drawers/ContentWindow.qml
+@@ -62,8 +62,8 @@
+ 
+     name: "drawers"
+     WlrLayershell.exclusionMode: ExclusionMode.Ignore
+-    WlrLayershell.layer: (fsTransitionProg > 0 && contentItem.Config.general.showOverFullscreen) || (specialWs && hasFullscreenOnNormalWs) ? WlrLayer.Overlay : WlrLayer.Top
+-    WlrLayershell.keyboardFocus: screenState.launcher || screenState.session || (screenState.dashboard && screenState.dashboardTyping) ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
++    WlrLayershell.layer: WlrLayer.Overlay
++    WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+ 
+     mask: hasFullscreen ? emptyRegion : regions
+ 
+@@ -107,17 +107,7 @@
+     HyprlandFocusGrab {
+         id: focusGrab
+ 
+-        active: {
+-            const s = root.screenState;
+-            const conf = root.contentItem.Config;
+-            if ((s.launcher && conf.launcher.enabled) || (s.session && conf.session.enabled) || (s.sidebar && conf.sidebar.enabled))
+-                return true;
+-            if (!conf.dashboard.showOnHover && s.dashboard && conf.dashboard.enabled)
+-                return true;
+-            if (panels.popouts.currentName.startsWith("traymenu") && (panels.popouts.current as StackView)?.depth > 1)
+-                return true;
+-            return false;
+-        }
++        active: false
+         windows: [root]
+         onCleared: {
+             root.screenState.launcher = false;
+--- a/modules/drawers/Drawers.qml
++++ b/modules/drawers/Drawers.qml
+@@ -5,18 +5,13 @@
+ import qs.services
+ 
+ Variants {
+-    model: Screens.screens
++    model: Screens.screens.filter(s => s.name === "PREV")
+ 
+     Scope {
+         id: scope
+ 
+         required property ShellScreen modelData
+ 
+-        Exclusions {
+-            screen: scope.modelData
+-            bar: content.bar
+-        }
+-
+         ContentWindow {
+             id: content
+ 
+--- a/modules/launcher/Content.qml
++++ b/modules/launcher/Content.qml
+@@ -1,5 +1,6 @@
+ pragma ComponentBehavior: Bound
+ 
++import qs.services
+ import QtQuick
+ import Caelestia
+ import Caelestia.Config
+@@ -106,6 +107,7 @@
+         }
+ 
+         Component.onCompleted: forceActiveFocus()
++        Binding { target: search; property: "text"; value: Preview.launcherText }
+ 
+         Connections {
+             function onLauncherChanged(): void {
+--- a/modules/sidebar/Props.qml
++++ b/modules/sidebar/Props.qml
+@@ -1,7 +1,7 @@
+ import Quickshell
+ 
+ PersistentProperties {
+-    property list<string> expandedNotifs: []
++    property list<string> expandedNotifs: ["Calendar"]
+ 
+     reloadableId: "sidebar"
+ }

@@ -1,0 +1,242 @@
+# Caelestia window management for GlazeWM. Copy to %userprofile%\.glzr\glazewm\config.yaml
+# Accepted by the config parser of GlazeWM 3.10.1 (run on Linux). Not yet used on Windows.
+#
+# Not possible here, so the shell itself must do it (description.md 17 and 19.2):
+#   launcher on Win tap, mouse binds (Win+drag, Win+scroll), workspace groups of ten, tabs, animations,
+#   and stopping the Start menu from opening when Win is released after a shortcut.
+
+general:
+  startup_commands: []            # start your shell here: ['shell-exec C:/path/to/shell.exe']
+  shutdown_commands: []
+  config_reload_commands: []
+  focus_follows_cursor: true
+  toggle_workspace_on_refocus: true
+  cursor_jump:
+    enabled: false
+    trigger: 'monitor_focus'
+  hide_method: 'cloak'
+  show_all_in_taskbar: false
+
+# Gaps are added to the Windows work area. These values expect the shell to reserve its frame as app bars
+# (60 px left, 10 px on the other sides). Without app bars use 65/15/15/15 and 80/30/30/30 (left/top/right/bottom).
+gaps:
+  scale_with_dpi: true
+  inner_gap: '4px'
+  outer_gap:
+    top: '5px'
+    right: '5px'
+    bottom: '5px'
+    left: '5px'
+  single_window_outer_gap:
+    top: '20px'
+    right: '20px'
+    bottom: '20px'
+    left: '20px'
+
+# The corner style needs Windows 11.
+window_effects:
+  focused_window:
+    border:
+      enabled: false
+    hide_title_bar:
+      enabled: true
+    corner_style:
+      enabled: true
+      style: 'rounded'
+    transparency:
+      enabled: true
+      opacity: '90%'
+  other_windows:
+    border:
+      enabled: false
+    hide_title_bar:
+      enabled: true
+    corner_style:
+      enabled: true
+      style: 'rounded'
+    transparency:
+      enabled: true
+      opacity: '90%'
+
+window_behavior:
+  initial_state: 'tiling'
+  state_defaults:
+    floating:
+      centered: true
+      shown_on_top: false
+    fullscreen:
+      maximized: false
+      shown_on_top: false
+
+workspaces:
+  - name: '1'
+  - name: '2'
+  - name: '3'
+  - name: '4'
+  - name: '5'
+  - name: '6'
+  - name: '7'
+  - name: '8'
+  - name: '9'
+  - name: '10'
+  - name: 'special'
+  - name: 'sysmon'
+  - name: 'music'
+  - name: 'communication'
+  - name: 'todo'
+
+window_rules:
+  - commands: ['ignore']
+    match:
+      - window_title: { regex: '[Pp]icture.in.[Pp]icture' }
+        window_class: { regex: 'Chrome_WidgetWin_1|MozillaDialogClass' }
+      # Add your shell's process name here.
+
+  # File dialogs and small tools float
+  - commands: ['set-floating --centered --width 60% --height 70%']
+    match:
+      - window_class: { equals: '#32770' }
+        window_title: { regex: '^(Select|Open|Save As|Save|Export)' }
+  - commands: ['set-floating --centered --width 70% --height 80%']
+    match:
+      - window_class: { equals: 'ApplicationFrameWindow' }
+        window_title: { equals: 'Settings' }
+
+  # Always opaque: image and video editors, 3D apps, Discord. Add your games.
+  - commands: ['set-transparency --opacity 100%']
+    match:
+      - window_process: { regex: '(?i)^(discord|vesktop|photos|krita|gimp.*|inkscape|darktable|resolve|kdenlive|shotcut|blender|godot.*)$' }
+
+  # Apps that live on their own workspace
+  - commands: ['move --workspace music']
+    match:
+      - window_process: { regex: '(?i)^(cider|spotify)$' }
+  - commands: ['move --workspace communication']
+    match:
+      - window_process: { regex: '(?i)^(discord|vesktop|whatsapp)$' }
+  - commands: ['move --workspace todo']
+    match:
+      - window_process: { regex: '(?i)^todoist$' }
+
+binding_modes: []
+
+keybindings:
+  # Focus and move windows
+  - commands: ['focus --direction left']
+    bindings: ['lwin+left']
+  - commands: ['focus --direction right']
+    bindings: ['lwin+right']
+  - commands: ['focus --direction up']
+    bindings: ['lwin+up']
+  - commands: ['focus --direction down']
+    bindings: ['lwin+down']
+  - commands: ['move --direction left']
+    bindings: ['lwin+shift+left']
+  - commands: ['move --direction right']
+    bindings: ['lwin+shift+right']
+  - commands: ['move --direction up']
+    bindings: ['lwin+shift+up']
+  - commands: ['move --direction down']
+    bindings: ['lwin+shift+down']
+  # Resize
+  - commands: ['resize --width -10%']
+    bindings: ['lwin+oem_minus', 'lwin+alt+left']
+  - commands: ['resize --width +10%']
+    bindings: ['lwin+oem_plus', 'lwin+alt+right']
+  - commands: ['resize --height -10%']
+    bindings: ['lwin+shift+oem_minus', 'lwin+alt+up']
+  - commands: ['resize --height +10%']
+    bindings: ['lwin+shift+oem_plus', 'lwin+alt+down']
+  # Window state
+  - commands: ['close']
+    bindings: ['lwin+q']
+  - commands: ['toggle-floating --centered']
+    bindings: ['lwin+t']
+  - commands: ['toggle-fullscreen']
+    bindings: ['lwin+f']
+  - commands: ['toggle-fullscreen --maximized=true']
+    bindings: ['lwin+shift+f']
+  - commands: ['position --centered']
+    bindings: ['lwin+ctrl+oem_pipe']
+  - commands: ['size --width 55% --height 70%', 'position --centered']
+    bindings: ['lwin+ctrl+alt+oem_pipe']
+  # Tiling, floating, fullscreen focus cycle. Alt+Tab stays with Windows
+  - commands: ['wm-cycle-focus']
+    bindings: ['alt+shift+space']
+  # Not in the original (Hyprland picks the direction by itself). See description.md 19.1
+  - commands: ['toggle-tiling-direction']
+    bindings: ['lwin+oem_comma']
+  # Workspaces
+  - commands: ['focus --workspace 1']
+    bindings: ['lwin+1']
+  - commands: ['focus --workspace 2']
+    bindings: ['lwin+2']
+  - commands: ['focus --workspace 3']
+    bindings: ['lwin+3']
+  - commands: ['focus --workspace 4']
+    bindings: ['lwin+4']
+  - commands: ['focus --workspace 5']
+    bindings: ['lwin+5']
+  - commands: ['focus --workspace 6']
+    bindings: ['lwin+6']
+  - commands: ['focus --workspace 7']
+    bindings: ['lwin+7']
+  - commands: ['focus --workspace 8']
+    bindings: ['lwin+8']
+  - commands: ['focus --workspace 9']
+    bindings: ['lwin+9']
+  - commands: ['focus --workspace 10']
+    bindings: ['lwin+0']
+  - commands: ['move --workspace 1', 'focus --workspace 1']
+    bindings: ['lwin+shift+1']
+  - commands: ['move --workspace 2', 'focus --workspace 2']
+    bindings: ['lwin+shift+2']
+  - commands: ['move --workspace 3', 'focus --workspace 3']
+    bindings: ['lwin+shift+3']
+  - commands: ['move --workspace 4', 'focus --workspace 4']
+    bindings: ['lwin+shift+4']
+  - commands: ['move --workspace 5', 'focus --workspace 5']
+    bindings: ['lwin+shift+5']
+  - commands: ['move --workspace 6', 'focus --workspace 6']
+    bindings: ['lwin+shift+6']
+  - commands: ['move --workspace 7', 'focus --workspace 7']
+    bindings: ['lwin+shift+7']
+  - commands: ['move --workspace 8', 'focus --workspace 8']
+    bindings: ['lwin+shift+8']
+  - commands: ['move --workspace 9', 'focus --workspace 9']
+    bindings: ['lwin+shift+9']
+  - commands: ['move --workspace 10', 'focus --workspace 10']
+    bindings: ['lwin+shift+0']
+  - commands: ['focus --prev-workspace']
+    bindings: ['lwin+page_up', 'lwin+ctrl+left']
+  - commands: ['focus --next-workspace']
+    bindings: ['lwin+page_down', 'lwin+ctrl+right']
+  - commands: ['move --prev-workspace', 'focus --prev-workspace']
+    bindings: ['lwin+shift+page_up', 'lwin+ctrl+shift+left']
+  - commands: ['move --next-workspace', 'focus --next-workspace']
+    bindings: ['lwin+shift+page_down', 'lwin+ctrl+shift+right']
+  # Special workspaces. Pressing again returns (toggle_workspace_on_refocus)
+  - commands: ['focus --workspace special']
+    bindings: ['lwin+ctrl+s']
+  - commands: ['focus --workspace sysmon']
+    bindings: ['lwin+tab']
+  - commands: ['focus --workspace music']
+    bindings: ['lwin+m']
+  - commands: ['focus --workspace communication']
+    bindings: ['lwin+d']
+  - commands: ['focus --workspace todo']
+    bindings: ['lwin+r']
+  - commands: ['move --workspace special']
+    bindings: ['lwin+alt+s', 'lwin+ctrl+shift+up']
+  # Apps. Add Notion (N), Slack (S), Claude (C) and Amp (A) with the paths on your machine
+  - commands: ['shell-exec wt']
+    bindings: ['lwin+enter']
+  - commands: ['shell-exec brave']
+    bindings: ['lwin+b']
+  - commands: ['shell-exec code-insiders']
+    bindings: ['lwin+v']
+  - commands: ['shell-exec explorer']
+    bindings: ['lwin+e']
+  # Window manager
+  - commands: ['wm-reload-config']
+    bindings: ['lwin+ctrl+alt+r']

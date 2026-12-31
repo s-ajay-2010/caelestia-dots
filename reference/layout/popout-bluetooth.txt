@@ -1,0 +1,27 @@
+- Wrapper 0,0 332×304
+  - Bluetooth 16,16 300×272
+    - RowLayout 16,209 296×28
+      - MaterialIcon 252,211 20×24 "link" icon 20px w400 onSurface ink 20×24
+      - MaterialIcon 288,211 20×24 "delete" icon 20px w400 onSurface ink 20×24
+      - MaterialIcon 16,211 20×24 "headphones" icon 20px w400 onSurface ink 20×24
+      - StyledText 48,213 188×21 "Headphones" GSF 16px w400 onSurface ink 163.3×21
+    - IconTextButton 16,257 300×31 r15.5 primaryContainer
+      - MaterialIcon 97,261 19×23 "settings" icon 19px w400 onPrimaryContainer ink 19×23
+      - StyledText 124,263 110×21 "Open settings" GSF 16px w400 onPrimaryContainer ink 109.6×21
+    - RowLayout 16,173 296×28
+      - StyledRect 248,173 28×28 r14 primary
+        - MaterialIcon 252,175 20×24 "link_off" icon 20px w400 onPrimary ink 20×24
+      - MaterialIcon 288,175 20×24 "delete" icon 20px w400 onSurface ink 20×24
+      - MaterialIcon 220,175 20×24 "battery_3_bar" icon 20px w400 onSurfaceVariant ink 20×24
+      - MaterialIcon 16,175 20×24 "keyboard" icon 20px w400 onSurface ink 20×24
+      - StyledText 48,177 160×21 "Keyboard" GSF 16px w400 onSurface ink 118.1×21
+    - StyledText 16,144 254×21 "2 devices available (1 connected)" GSF 16px w400 onSurfaceVariant ink 253.5×21
+    - StyledText 16,28 92×24 "Bluetooth" GSF 19px w500 onSurface ink 91.3×24
+    - StyledText 16,103 233×21 "Discovering" GSF 16px w400 onSurface ink 91.6×21
+    - StyledSwitch 261,98 51×30
+      - StyledRect 261,98 51×30 r15 t.surfaceContainerHighest
+        - StyledRect 263,100 26×26 r13 t.outline
+    - StyledText 16,65 233×21 "Enabled" GSF 16px w400 onSurface ink 63.1×21
+    - StyledSwitch 261,60 51×30
+      - StyledRect 261,60 51×30 r15 primary
+        - StyledRect 284,62 26×26 r13 onPrimary

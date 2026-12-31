@@ -1,0 +1,48 @@
+- Wrapper 0,0 1032×422
+  - Content 0,0 1032×422
+    - Tabs 16,6 1000×64
+      - CustomMouseArea 849,11 167×50
+        - MaterialIcon 921,11 24×29 "rate_review" icon 24px w400 onSurfaceVariant ink 24×29
+        - StyledText 902,40 62.5×21 "Reviews" GSF 16px w400 onSurfaceVariant ink 62.5×21
+      - CustomMouseArea 683,11 166×50
+        - MaterialIcon 754,11 24×29 "timer" icon 24px w400 onSurfaceVariant ink 24×29
+        - StyledText 724,40 83.1×21 "Hackatime" GSF 16px w400 onSurfaceVariant ink 83.1×21
+      - CustomMouseArea 516,11 167×50
+        - MaterialIcon 588,11 24×29 "cloud" icon 24px w400 onSurfaceVariant ink 24×29
+        - StyledText 567,40 65.9×21 "Weather" GSF 16px w400 onSurfaceVariant ink 65.9×21
+      - CustomMouseArea 16,11 167×50
+        - MaterialIcon 88,11 24×29 "dashboard" icon 24px w400 onSurfaceVariant ink 24×29
+        - StyledText 57,40 85.6×21 "Dashboard" GSF 16px w400 onSurfaceVariant ink 85.6×21
+      - CustomMouseArea 349,11 167×50
+        - MaterialIcon 421,11 24×29 "speed" icon 24px w400 onSurfaceVariant ink 24×29
+        - StyledText 382,40 101.2×21 "Performance" GSF 16px w400 onSurfaceVariant ink 101.2×21
+      - CustomMouseArea 183,11 166×50
+        - MaterialIcon 254,11 24×29 "queue_music" icon 24px w400 primary ink 24×29 FILL 1
+        - StyledText 242,40 48.3×21 "Media" GSF 16px w400 primary ink 48.3×21
+      - StyledRect 241.9,66 48.3×6 r3 primary
+      - StyledRect 16,69 1000×1 r0 outlineVariant
+    - Media 16,86 1000×320
+      - BackgroundShapes 16,86 1000×320
+        - DriftingShape 688.7,255.4 86.3×86.3 rot 249.9 shape Cookie12Sided secondaryContainer opacity 16%
+        - DriftingShape 775.3,216.4 92.6×92.6 rot 58.7 shape Triangle outlineVariant opacity 16%
+        - DriftingShape 726.2,183.5 98.9×98.9 rot 71.3 shape Sunny secondaryContainer opacity 16%
+        - DriftingShape 188.4,110.9 111.4×111.4 rot 43.7 shape Arch outlineVariant opacity 16%
+        - DriftingShape 237.9,242.1 117.7×117.7 rot 300.8 shape Gem primaryContainer opacity 16%
+        - DriftingShape 824.5,228.9 105.1×105.1 rot 211.8 shape Sunny outlineVariant opacity 16%
+        - DriftingShape 216.3,183.9 80×80 rot 280 shape Triangle outlineVariant opacity 16%
+        - DriftingShape 211.6,198.4 36×36 rot 39.1 shape Sunny primaryContainer opacity 16%
+        - DriftingShape 433.3,120.6 42.3×42.3 rot 319.1 shape SoftBurst primaryContainer opacity 16%
+        - DriftingShape 618.8,282.1 73.7×73.7 rot 23.6 shape SoftBurst secondaryContainer opacity 16%
+        - DriftingShape 34.5,311.1 48.6×48.6 rot 121.6 shape Sunny tertiaryContainer opacity 4%
+        - DriftingShape 403.1,139.5 61.1×61.1 rot 76.8 shape Arrow secondaryContainer opacity 16%
+        - DriftingShape 156,289 67.4×67.4 rot 312.1 shape Triangle tertiaryContainer opacity 4%
+        - DriftingShape 919.9,218.4 54.9×54.9 rot 241.5 shape Gem outlineVariant opacity 16%
+      - CoverVisualiser 32,102 300×288
+        - MultiEffect 82,146 200×200
+        - CoverArt 82,146 200×200
+          - MaterialShapeItem 82,146 200×200 rot 360 shape Cookie9Sided #4b484b
+          - MaterialIcon 135,190 94×112 "art_track" icon 93px w400 onSurfaceVariant ink 94×112
+      - MaterialShapeItem 557,130.4 133×133 shape ClamShell primaryContainer
+        - MaterialIcon 592,158.4 64×77 "queue_music" icon 64px w400 onPrimaryContainer ink 64×77
+      - StyledText 489,258 270×47 "Nothing playing" GSF 37px w500 onSurface ink 269.6×47
+      - StyledText 440,313 367×27 "Play something for it to show up here!" GSF 21px w400 onSurfaceVariant ink 366.3×27

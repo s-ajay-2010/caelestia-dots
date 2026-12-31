@@ -1,0 +1,28 @@
+- StyledRect 0,0 844×518 r28 secondaryContainer
+  - ColourPicker 8,8 828×502
+    - MouseArea 36,59 400×400
+      - Handle 230.4,175.3 16×16 r8 #7fb3e6 border 3 surface
+      - Handle 158.5,428.9 16×16 r8 #6baae6 border 3 surface
+    - StyledText 488,386 65×24 "Recent" GSF 19px w500 onSurfaceVariant ink 64.8×24
+    - StyledRect 480,414 328×68 r28 t.surfaceContainer
+      - StyledText 575,437 138.8×21 "No recent colours" GSF 16px w400 outline ink 138.8×21
+    - ValueRow 480,320 328×54 r27 surfaceContainerHigh
+      - StyledText 496,337 61×21 "OKLCH" GSF 16px w500 onSurfaceVariant ink 62.4×21 spacing 1
+      - StyledText 569,336 177×23 "0.75, 0.09, 249°" CaskaydiaCove NF 19px w400 onSurface ink 178×23
+      - CopyButton 758,324 46×46 r23 secondaryContainer
+        - MaterialIcon 769,333 24×29 "content_copy" icon 24px w400 onSecondaryContainer ink 24×29 FILL 1
+    - ValueRow 480,196 328×54 r27 surfaceContainerHigh
+      - StyledText 496,213 61×21 "RGB" GSF 16px w500 onSurfaceVariant ink 37.3×21 spacing 1
+      - StyledText 569,212 177×23 "127, 179, 230" CaskaydiaCove NF 19px w400 onSurface ink 144.6×23
+      - CopyButton 758,200 46×46 r23 secondaryContainer
+        - MaterialIcon 769,209 24×29 "content_copy" icon 24px w400 onSecondaryContainer ink 24×29 FILL 1
+    - StyledRect 480,36 328×144 r[28 28 28 12] #7fb3e6
+      - StyledText 500,56 242×21 "Selected" GSF 16px w500 surface ink 89.9×21 spacing 1 opacity 78%
+      - CopyButton 750,48 46×46 r16 surface 18%
+        - MaterialIcon 761,57 24×29 "content_copy" icon 24px w400 surface ink 24×29 FILL 1
+      - StyledText 496,102 177×66 "#7FB3E6" CaskaydiaCove NF 43px w400 surface ink 176.3×50
+    - ValueRow 480,258 328×54 r27 surfaceContainerHigh
+      - StyledText 496,275 61×21 "HSL" GSF 16px w500 onSurfaceVariant ink 34.1×21 spacing 1
+      - StyledText 569,274 177×23 "210°, 67%, 70%" CaskaydiaCove NF 19px w400 onSurface ink 155.8×23
+      - CopyButton 758,262 46×46 r23 secondaryContainer
+        - MaterialIcon 769,271 24×29 "content_copy" icon 24px w400 onSecondaryContainer ink 24×29 FILL 1

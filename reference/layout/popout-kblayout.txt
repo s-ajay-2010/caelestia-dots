@@ -1,0 +1,6 @@
+- Wrapper 0,0 352×125
+  - KbLayout 16,16 320×93
+    - Rectangle 16,68 316×1 r0 onSurfaceVariant opacity 35%
+    - MaterialIcon 16,85 20×24 "keyboard" icon 20px w400 primary ink 20×24
+    - StyledText 44,85 288×24 "US - English (US)" GSF 19px w500 primary ink 149.9×24
+    - StyledText 16,28 160×24 "Keyboard layouts" GSF 19px w500 onSurface ink 159.8×24

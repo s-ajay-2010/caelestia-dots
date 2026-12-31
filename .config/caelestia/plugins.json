@@ -1,0 +1,13 @@
+{
+    "calendarDayView": true,
+    "calendarDots": true,
+    "hackatimeCard": true,
+    "hackatimeTab": true,
+    "reloadButton": true,
+    "reviewsCard": true,
+    "reviewsTab": true,
+    "singleRightPanel": true,
+    "uninstallApps": true,
+    "updatesPage": true,
+    "wideCalendar": true
+}

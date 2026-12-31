@@ -1,0 +1,150 @@
+- Rectangle 0,0 1344×756 r15 surface
+  - Nexus 0,0 1344×756
+    - NavPane 16,16 448×724
+      - StyledRect 16,16 448×59 r29.5 t.surfaceContainerLowest border 1 outlineVariant
+      - MaterialIcon 36,31 24×29 "search" icon 24px w400 onSurfaceVariant ink 24×29
+      - StyledText 72,32 148.8×27 "Search settings" GSF 21px w400 onSurfaceVariant ink 148.8×27
+      - NavLocations 16,75 448×681
+        - StyledRect 16,687 448×76 r4 t.surfaceContainerHigh
+          - StyledRect 32,702 46×46 r23 secondaryContainer
+            - MaterialIcon 43,711 24×29 "apps" icon 24px w500 onSecondaryContainer ink 24×29 FILL 1
+          - StyledText 90,704 358×24 "Apps" GSF 19px w400 onSurface ink 46.7×24
+          - StyledText 90,728 358×19 "Default apps, favourites, hidden apps" GSF 15px w400 onSurfaceVariant ink 274.6×19
+        - StyledRect 16,767 448×76 r4 t.surfaceContainerHigh
+          - StyledRect 32,782 46×46 r23 secondaryContainer
+            - MaterialIcon 43,791 24×29 "build" icon 24px w500 onSecondaryContainer ink 24×29 FILL 1
+          - StyledText 90,784 358×24 "Services" GSF 19px w400 onSurface ink 75.8×24
+          - StyledText 90,808 358×19 "Poll intervals, lyrics backend" GSF 15px w400 onSurfaceVariant ink 207×19
+        - StyledRect 16,939 448×76 r28 t.surfaceContainerHigh
+          - StyledRect 32,954 46×46 r23 secondaryContainer
+            - MaterialIcon 43,963 24×29 "info" icon 24px w500 onSecondaryContainer ink 24×29 FILL 1
+          - StyledText 90,956 358×24 "About" GSF 19px w400 onSurface ink 55.8×24
+          - StyledText 90,980 358×19 "System information, credits" GSF 15px w400 onSurfaceVariant ink 203.4×19
+        - StyledRect 16,847 448×76 r[4 4 28 28] t.surfaceContainerHigh
+          - StyledRect 32,862 46×46 r23 secondaryContainer
+            - MaterialIcon 43,871 24×29 "globe" icon 24px w500 onSecondaryContainer ink 24×29 FILL 1
+          - StyledText 90,864 358×24 "Language & region" GSF 19px w400 onSurface ink 169.2×24
+          - StyledText 90,888 358×19 "UI language, weather location, display units" GSF 15px w400 onSurfaceVariant ink 319.3×19
+        - StyledRect 16,607 448×76 r32 secondaryContainer
+          - StyledRect 32,622 46×46 r23 primary
+            - MaterialIcon 43,631 24×29 "dock_to_bottom" icon 24px w500 onPrimary ink 24×29 FILL 1
+          - StyledText 90,624 358×24 "Panels" GSF 19px w400 onSurface ink 58.1×24
+          - StyledText 90,648 358×19 "Dashboard, taskbar, launcher, sidebar" GSF 15px w400 onSurfaceVariant ink 279.8×19
+        - StyledRect 16,91 448×76 r28 t.surfaceContainerHigh
+          - StyledRect 32,106 46×46 r23 secondaryContainer
+            - MaterialIcon 43,115 24×29 "palette" icon 24px w500 onSecondaryContainer ink 24×29 FILL 1
+          - StyledText 90,108 358×24 "Wallpaper & style" GSF 19px w400 onSurface ink 154.9×24
+          - StyledText 90,132 358×19 "Wallpaper, fonts, colours" GSF 15px w400 onSurfaceVariant ink 181.9×19
+        - StyledRect 16,515 448×76 r[4 4 28 28] t.surfaceContainerHigh
+          - StyledRect 32,530 46×46 r23 secondaryContainer
+            - MaterialIcon 43,539 24×29 "extension" icon 24px w500 onSecondaryContainer ink 24×29 FILL 1
+          - StyledText 90,532 358×24 "Plugins" GSF 19px w400 onSurface ink 64.4×24
+          - StyledText 90,556 358×19 "Manage plugins" GSF 15px w400 onSurfaceVariant ink 117.1×19
+        - StyledRect 16,183 448×76 r[28 28 4 4] t.surfaceContainerHigh
+          - StyledRect 32,198 46×46 r23 secondaryContainer
+            - MaterialIcon 43,207 24×29 "wifi" icon 24px w500 onSecondaryContainer ink 24×29 FILL 1
+          - StyledText 90,200 358×24 "Network" GSF 19px w400 onSurface ink 78.1×24
+          - StyledText 90,224 358×19 "Wi-Fi, ethernet, VPN" GSF 15px w400 onSurfaceVariant ink 149×19
+        - StyledRect 16,343 448×76 r[4 4 28 28] t.surfaceContainerHigh
+          - StyledRect 32,358 46×46 r23 secondaryContainer
+            - MaterialIcon 43,367 24×29 "volume_up" icon 24px w500 onSecondaryContainer ink 24×29 FILL 1
+          - StyledText 90,360 358×24 "Audio" GSF 19px w400 onSurface ink 52.9×24
+          - StyledText 90,384 358×19 "App volumes, sound devices" GSF 15px w400 onSurfaceVariant ink 210.2×19
+        - StyledRect 16,435 448×76 r[28 28 4 4] t.surfaceContainerHigh
+          - StyledRect 32,450 46×46 r23 secondaryContainer
+            - MaterialIcon 43,459 24×29 "update" icon 24px w500 onSecondaryContainer ink 24×29 FILL 1
+          - StyledText 90,452 358×24 "Updates" GSF 19px w400 onSurface ink 75.4×24
+          - StyledText 90,476 358×19 "System updates" GSF 15px w400 onSurfaceVariant ink 118.4×19
+        - StyledRect 16,263 448×76 r4 t.surfaceContainerHigh
+          - StyledRect 32,278 46×46 r23 secondaryContainer
+            - MaterialIcon 43,287 24×29 "devices_other" icon 24px w500 onSecondaryContainer ink 24×29
+          - StyledText 90,280 358×24 "Connected devices" GSF 19px w400 onSurface ink 174.5×24
+          - StyledText 90,304 358×19 "Bluetooth, pairing" GSF 15px w400 onSurfaceVariant ink 133×19
+    - DashboardPanel 508,28 808×700
+      - VerticalFadeFlickable 508,90 808×638
+        - ToggleRow 512,635 800×54
+          - ConnectedRect 512,635 800×54 r[27 27 4 4] t.surfaceContainer
+          - StyledRect 1241,647 51×30 r15 primary
+            - StyledRect 1264,649 26×26 r13 onPrimary
+          - StyledText 532,651 697×21 "Battery" GSF 16px w400 onSurface ink 56.5×21
+        - ToggleRow 512,691 800×54
+          - ConnectedRect 512,691 800×54 r4 t.surfaceContainer
+          - StyledRect 1241,703 51×30 r15 primary
+            - StyledRect 1264,705 26×26 r13 onPrimary
+          - StyledText 532,707 697×21 "GPU" GSF 16px w400 onSurface ink 34.6×21
+        - StepperRow 512,1016 800×64 r28 t.surfaceContainer
+          - StyledText 532,1028 603×21 "Drag threshold" GSF 16px w400 onSurface ink 116.4×21
+          - StyledText 532,1049 603×19 "Pixels dragged before the dashboard opens" GSF 15px w400 outline ink 322.6×19
+          - StyledSpinBox 1147,1029 145×38
+            - IconButton 1254,1029 38×38 r[4 19 19 4] t.surfaceContainerHighest
+              - MaterialIcon 1259,1034 24×29 "add" icon 24px w400 onSurfaceVariant ink 24×29 FILL 1
+            - IconButton 1147,1029 38×38 r[19 4 4 19] t.surfaceContainerHighest
+              - MaterialIcon 1156,1034 24×29 "remove" icon 24px w400 onSurfaceVariant ink 24×29 FILL 1
+            - TextFieldBase 1187,1029 65×38 "50" GSF 16px w400 onSurface ink 20.1×21 centred
+              - StyledRect 1187,1029 65×38 r4 t.surfaceContainerHighest
+        - ToggleRow 512,747 800×54
+          - ConnectedRect 512,747 800×54 r4 t.surfaceContainer
+          - StyledRect 1241,759 51×30 r15 primary
+            - StyledRect 1264,761 26×26 r13 onPrimary
+          - StyledText 532,763 697×21 "CPU" GSF 16px w400 onSurface ink 33.5×21
+        - ToggleRow 512,803 800×54
+          - ConnectedRect 512,803 800×54 r4 t.surfaceContainer
+          - StyledRect 1241,815 51×30 r15 primary
+            - StyledRect 1264,817 26×26 r13 onPrimary
+          - StyledText 532,819 697×21 "Memory" GSF 16px w400 onSurface ink 65.2×21
+        - SectionHeader 520,989 792×21 "Behaviour" GSF 16px w500 onSurfaceVariant ink 80.3×21
+        - ToggleRow 512,859 800×54
+          - ConnectedRect 512,859 800×54 r4 t.surfaceContainer
+          - StyledRect 1241,871 51×30 r15 primary
+            - StyledRect 1264,873 26×26 r13 onPrimary
+          - StyledText 532,875 697×21 "Storage" GSF 16px w400 onSurface ink 61.7×21
+        - ToggleRow 512,915 800×54
+          - ConnectedRect 512,915 800×54 r[4 4 27 27] t.surfaceContainer
+          - StyledRect 1241,927 51×30 r15 primary
+            - StyledRect 1264,929 26×26 r13 onPrimary
+          - StyledText 532,931 697×21 "Network" GSF 16px w400 onSurface ink 66.5×21
+        - SectionHeader 520,608 792×21 "Performance widgets" GSF 16px w500 onSurfaceVariant ink 170.8×21
+        - ToggleRow 512,534 800×54
+          - ConnectedRect 512,534 800×54 r[4 4 27 27] t.surfaceContainer
+          - StyledRect 1241,546 51×30 r15 primary
+            - StyledRect 1264,548 26×26 r13 onPrimary
+          - StyledText 532,550 697×21 "Weather" GSF 16px w400 onSurface ink 65.9×21
+        - ToggleRow 512,189 800×64
+          - ConnectedRect 512,189 800×64 r4 t.surfaceContainer
+          - StyledRect 1241,206 51×30 r15 primary
+            - StyledRect 1264,208 26×26 r13 onPrimary
+          - StyledText 532,201 697×21 "Show on hover" GSF 16px w400 onSurface ink 114.9×21
+          - StyledText 532,222 697×19 "Reveal when the cursor reaches the screen edge" GSF 15px w400 outline ink 357.5×19
+        - SectionHeader 520,106 792×21 "General" GSF 16px w500 onSurfaceVariant ink 63.2×21
+        - ToggleRow 512,133 800×54
+          - ConnectedRect 512,133 800×54 r[27 27 4 4] t.surfaceContainer
+          - StyledRect 1241,145 51×30 r15 primary
+            - StyledRect 1264,147 26×26 r13 onPrimary
+          - StyledText 532,149 697×21 "Enabled" GSF 16px w400 onSurface ink 63.1×21
+        - ToggleRow 512,255 800×64
+          - ConnectedRect 512,255 800×64 r[4 4 28 28] t.surfaceContainer
+          - StyledRect 1241,272 51×30 r15 primary
+            - StyledRect 1264,274 26×26 r13 onPrimary
+          - StyledText 532,267 697×21 "Show clock seconds" GSF 16px w400 onSurface ink 156.8×21
+          - StyledText 532,288 697×19 "Display seconds for the clock in the main panel" GSF 15px w400 outline ink 345.6×19
+        - SectionHeader 520,339 792×21 "Tabs" GSF 16px w500 onSurfaceVariant ink 36.4×21
+        - ToggleRow 512,478 800×54
+          - ConnectedRect 512,478 800×54 r4 t.surfaceContainer
+          - StyledRect 1241,490 51×30 r15 primary
+            - StyledRect 1264,492 26×26 r13 onPrimary
+          - StyledText 532,494 697×21 "Performance" GSF 16px w400 onSurface ink 101.2×21
+        - ToggleRow 512,366 800×54
+          - ConnectedRect 512,366 800×54 r[27 27 4 4] t.surfaceContainer
+          - StyledRect 1241,378 51×30 r15 primary
+            - StyledRect 1264,380 26×26 r13 onPrimary
+          - StyledText 532,382 697×21 "Dashboard" GSF 16px w400 onSurface ink 85.6×21
+        - ToggleRow 512,422 800×54
+          - ConnectedRect 512,422 800×54 r4 t.surfaceContainer
+          - StyledRect 1241,434 51×30 r15 primary
+            - StyledRect 1264,436 26×26 r13 onPrimary
+          - StyledText 532,438 697×21 "Media" GSF 16px w400 onSurface ink 48.3×21
+      - IconButton 508,28 46×46 r23 t.surfaceContainerHigh
+        - MaterialIcon 519,37 24×29 "arrow_back" icon 24px w400 onSurfaceVariant ink 24×29 FILL 1
+      - StyledText 574,33 148×37 "Dashboard" GSF 29px w500 onSurface ink 147.4×37
+    - IconButton 1306,2 34×34
+      - MaterialIcon 1311,5 24×29 "close" icon 24px w400 onSurfaceVariant ink 24×29

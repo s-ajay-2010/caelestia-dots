@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Write JSON of pending reviews per YSWS program, split into stages, to ~/.cache/ysws-reviews.json.
+Uses Brave Origin Beta cookies (brave-cookie) and local storage (brave-localstorage).
+
+Each row: {site, program, key, pending, url, stages: [{name, count, info?}], error?}
+"pending" is the sum of the non-info stages; info stages (e.g. waiting on builders) are shown but not counted.
+
+Usage:
+  ysws-reviews             scrape every site, write the cache
+  ysws-reviews site NAME   scrape only this site (Ari/URI/Thesis/cont.d/Terra/Shipmas),
+                           merge into the existing cache — used for per-site notification polling"""
+import html, json, os, re, subprocess, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+UA = "Mozilla/5.0 (X11; Linux x86_64)"
+CACHE = os.path.expanduser("~/.cache/ysws-reviews.json")
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def get(url):
+    host = url.split("/")[2]
+    cookie = subprocess.run(["brave-cookie", host], capture_output=True, text=True).stdout.strip()
+    req = urllib.request.Request(url, headers={"Cookie": cookie, "User-Agent": UA})
+    try:
+        with urllib.request.build_opener(NoRedirect).open(req, timeout=20) as r:
+            return r.read().decode(errors="ignore")
+    except urllib.error.HTTPError as e:
+        if e.code in (301, 302, 303, 307, 308):
+            raise RuntimeError("not signed in")
+        raise RuntimeError(f"HTTP {e.code}")
+
+
+def clean(page):
+    return re.sub(r"<script.*?</script>|<style.*?</style>|<svg.*?</svg>", "", page, flags=re.S)
+
+
+def text(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+
+
+def row(site, program, url, stages):
+    return {
+        "site": site,
+        "program": program,
+        "key": f"{site}/{program}",
+        "pending": sum(s["count"] for s in stages if not s.get("info")),
+        "url": url,
+        "stages": stages,
+    }
+
+
+def ari():
+    base = "https://ari.example"
+    t = clean(get(base + "/programs"))
+    out = []
+    for m in re.finditer(r'class="name[^"]*" href="\.?(/p/[^"]+)">([^<]+)</a>(.*?)</p>', t, re.S):
+        n = re.search(r"(\d+) waiting to review", text(m.group(3)))
+        out.append(row("Ari", html.unescape(m.group(2)), base + m.group(1), [{"name": "Needs review", "count": int(n.group(1)) if n else 0}]))
+    return out
+
+
+def uri():
+    base = "https://uri.example"
+    t = clean(get(base + "/programs"))
+    out = []
+    # Program headers, each followed by its tracks ("Software · 48 waiting to review")
+    heads = list(re.finditer(r'text-\[17\.5px\][^"]*">([^<]+)</div>', t))
+    for i, h in enumerate(heads):
+        chunk = t[h.end(): heads[i + 1].start() if i + 1 < len(heads) else len(t)]
+        stages = [{"name": html.unescape(n), "count": int(c)}
+                  for n, c in re.findall(r'text-\[15px\] font-bold[^"]*">([^<]+)</div>.*?(\d+) waiting to review', chunk, re.S)]
+        out.append(row("URI", html.unescape(h.group(1)), base + "/programs", stages or [{"name": "Waiting", "count": 0}]))
+    return out
+
+
+def thesis():
+    base = "https://thesis.example"
+    home = get(base + "/")
+    # With one program the homepage just redirects to it; with several it lists them
+    progs = re.findall(r'href="/p/([^"/]+)">([^<]+)</a><span', home)
+    if not progs:
+        m = re.search(r'url=/p/([^/"]+)', home)
+        progs = [(m.group(1), None)] if m else []
+    out = []
+    for slug, name in progs:
+        # The program's sidebar lists each tier it shows you, e.g. "T1 Verify 36", "T2 Justify 19", "T3 Unified 13"
+        page = text(clean(get(f"{base}/p/{slug}/t1")))
+        if not name:
+            m = re.search(r"Thesis \| Thesis \| ([^|]+?) \|", page.replace(" · ", " | "))
+            name = m.group(1).strip() if m else slug.capitalize()
+        # Sidebar tiers, e.g. "T1 Verify | T2 Justify | 15 | T3 Unified | 18" — a tier with 0 waiting has no number
+        stages, seen = [], set()
+        for tier, label, n in re.findall(r"\b(T\d) ([A-Z][a-z]+)(?: (\d+))?(?= T\d |$| [A-Z])", page):
+            if tier in seen:
+                break  # the sidebar list is over (the page heading repeats a tier name)
+            seen.add(tier)
+            stages.append({"name": f"{tier} {label}", "count": int(n) if n else 0})
+        if not stages:
+            m = re.search(r"Reviews\s+(\d+)", page)
+            stages = [{"name": "Waiting", "count": int(m.group(1)) if m else 0}]
+        out.append(row("Thesis", html.unescape(name), f"{base}/p/{slug}/t1", stages))
+    if not out:
+        raise RuntimeError("no programs found")
+    return out
+
+
+def contd():
+    base = "https://contd.example"
+    main = clean(get(base + "/review"))
+    # cont.d moved the per-queue counts off this page: 1st pass is a filter-tab count on /review/ships,
+    # and the pool's count is on /review/pool. The old queue cards on /review no longer carry a number.
+    ships = text(clean(get(base + "/review/ships")))
+    pool = text(clean(get(base + "/review/pool")))
+
+    m1 = re.search(r"1st pass\s+(\d+)", ships)
+    mp = re.search(r"Pending\s+(\d+)", pool)
+    stages = [
+        {"name": "1st pass", "count": int(m1.group(1)) if m1 else 0},
+        {"name": "Pool", "count": int(mp.group(1)) if mp else 0},
+    ]
+
+    m = re.search(r"(\d+)(?:<!-- -->)?\s*waiting on builders", main)
+    if m:
+        stages.append({"name": "With builders", "count": int(m.group(1)), "info": True})
+    return [row("cont.d", "cont.d", base + "/review", stages)]
+
+
+def terra():
+    tok = subprocess.run(["brave-localstorage", "https://terra.example", "terra_auth_token"], capture_output=True, text=True).stdout.strip()
+    if not tok:
+        raise RuntimeError("not signed in")
+    req = urllib.request.Request("https://api.terra.example/review/queue", headers={"Authorization": f"Bearer {tok}", "User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            items = json.load(r).get("items", [])
+    except urllib.error.HTTPError as e:
+        raise RuntimeError("not signed in" if e.code in (401, 403) else f"HTTP {e.code}")
+    tiers = {}
+    for i in items:
+        t = i.get("triageTier")
+        if t:
+            name = f"T{t}" if str(t).isdigit() else str(t)
+            tiers[name] = tiers.get(name, 0) + 1
+    if tiers:
+        stages = [{"name": k, "count": v} for k, v in sorted(tiers.items())]
+        untriaged = sum(1 for i in items if not i.get("triageTier"))
+        if untriaged:
+            stages.append({"name": "Untriaged", "count": untriaged})
+    else:
+        stages = [
+            {"name": "New ships", "count": sum(1 for i in items if not i.get("isUpdate"))},
+            {"name": "Updates", "count": sum(1 for i in items if i.get("isUpdate"))},
+        ]
+    claimed = sum(1 for i in items if i.get("claimedBy"))
+    if claimed:
+        stages.append({"name": "Claimed", "count": claimed, "info": True})
+    return [row("Terra", "Terra", "https://terra.example/admin", stages)]
+
+
+def shipmas():
+    t = text(clean(get("https://shipmas.example/admin/reviews")))
+
+    def num(p):
+        m = re.search(p, t)
+        return int(m.group(1)) if m else 0
+
+    stages = [{"name": "Waiting", "count": num(r"Copy tracker post (\d+) waiting")}]
+    grant = num(r"(\d+) approved, to grant")
+    if grant:
+        stages.append({"name": "To grant", "count": grant, "info": True})
+    return [row("Shipmas", "Shipmas", "https://shipmas.example/admin/reviews", stages)]
+
+
+SOURCES = [("Ari", ari, "https://ari.example/programs"),
+           ("URI", uri, "https://uri.example/programs"),
+           ("Thesis", thesis, "https://thesis.example/"),
+           ("cont.d", contd, "https://contd.example/review"),
+           ("Terra", terra, "https://terra.example/admin"),
+           ("Shipmas", shipmas, "https://shipmas.example/admin/reviews")]
+
+
+def previous_rows():
+    try:
+        return json.load(open(CACHE))
+    except Exception:
+        return []
+
+
+PREVIOUS = previous_rows()
+
+
+def run(src):
+    site, fn, url = src
+    try:
+        return fn()
+    except Exception as e:
+        err = str(e) or type(e).__name__
+        # Keep the last good numbers (marked stale) so the card can show them blurred behind the error
+        old = [r for r in PREVIOUS if r.get("site") == site and r.get("stages")]
+        if old:
+            return [{**r, "error": err, "stale": True} for r in old]
+        return [{"site": site, "program": site, "key": f"{site}/{site}", "pending": -1, "stages": [], "error": err, "url": url}]
+
+
+def write(rows):
+    out = json.dumps(rows)
+    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+    with open(CACHE + ".tmp", "w") as f:
+        f.write(out)
+    os.replace(CACHE + ".tmp", CACHE)
+    print(out)
+
+
+if __name__ == "__main__":
+    import sys
+
+    target = sys.argv[2] if len(sys.argv) > 2 and sys.argv[1] == "site" else None
+
+    if target:
+        # Poll one site on its own schedule, without re-fetching the rest
+        src = next((s for s in SOURCES if s[0] == target), None)
+        if not src:
+            raise SystemExit(f"unknown site: {target}")
+        new_rows = run(src)
+        rows = [r for r in PREVIOUS if r.get("site") != target] + new_rows
+        write(rows)
+    else:
+        with ThreadPoolExecutor(len(SOURCES)) as ex:
+            rows = [r for rs in ex.map(run, SOURCES) for r in rs]
+        write(rows)

@@ -1,0 +1,14 @@
+- Wrapper 0,0 632×144
+  - Content 0,0 632×144
+    - AppList 16,16 600×57
+      - StyledRect 16,16 600×57 r16 onSurface opacity 8%
+      - CalcItem 16,16 600×57
+        - MaterialIcon 28,16 48×58 "function" icon 48px w400 onSurface ink 48×58
+        - StyledText 88,35 448×21 "12 * 7 = 84" GSF 16px w400 onSurface ink 75.9×21
+        - StyledRect 548,22 56×47 r16 tertiary
+          - MaterialIcon 560,26 32×39 "open_in_new" icon 32px w400 onTertiary ink 32×39
+    - SearchBar 16,89 600×49 ">calc 12*7" GSF 16px w400 onSurface ink 77.5×21
+      - StyledRect 16,89 600×49 r24.5 t.surfaceContainer
+      - IconButton 570,97 34×34
+        - MaterialIcon 575,100 24×29 "clear" icon 24px w400 onSurfaceVariant ink 24×29 FILL 1
+      - MaterialIcon 32,101 21×26 "search" icon 21px w400 onSurfaceVariant ink 21×26
