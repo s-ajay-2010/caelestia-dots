@@ -25,11 +25,17 @@ class Nagger:
     def today(self, now: datetime) -> date:
         return (now - timedelta(hours=self.config["day_start_hour"])).date()
 
+    def open_day(self, now: datetime) -> date:
+        """Today, or the first tracked day if that is still ahead."""
+        today = self.today(now)
+        return max(today, self.store.start_date(today))
+
     def current(self, now: datetime) -> Nag | None:
         """The day that needs writing right now, ignoring any snooze."""
         today = self.today(now)
         yesterday = today - timedelta(days=1)
-        if yesterday >= self.store.start_date(today) and not self.store.is_written(yesterday):
+        start = self.store.start_date(today)
+        if yesterday >= start and not self.store.is_written(yesterday):
             return Nag(yesterday, overdue=True)
         ask_at = datetime.combine(today, datetime.min.time()).replace(
             hour=self.config["checkin_hour"]
@@ -37,7 +43,7 @@ class Nagger:
         # A check-in hour before the day start means "after midnight".
         if self.config["checkin_hour"] < self.config["day_start_hour"]:
             ask_at += timedelta(days=1)
-        if now >= ask_at and not self.store.is_written(today):
+        if today >= start and now >= ask_at and not self.store.is_written(today):
             return Nag(today, overdue=False)
         return None
 

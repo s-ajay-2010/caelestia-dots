@@ -176,7 +176,7 @@ class CheckInWindow(Adw.ApplicationWindow):
             GLib.source_remove(self.hide_timer)
             self.hide_timer = 0
         self.nag = nag
-        self.open_day(nag.day if nag else self.nagger.today(datetime.now()))
+        self.open_day(nag.day if nag else self.nagger.open_day(datetime.now()))
         self.present()
 
     def update_nag(self, nag: Nag | None) -> None:

@@ -20,7 +20,7 @@ def status(nagger: Nagger, now: datetime) -> dict:
     nag = nagger.current(now)
     overdue = bool(nag and nag.overdue)
     # The day to write next: an overdue one first, otherwise today.
-    day = nag.day if nag else today
+    day = nag.day if nag else nagger.open_day(now)
     return {
         "day": day.isoformat(),
         "weekday": f"{day:%a}",
