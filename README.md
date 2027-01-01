@@ -21,6 +21,9 @@ The base is Caelestia shell 2.7.0. On top of it I added:
 - **Reviews**: a card and a tab with how many Hack Club YSWS projects are waiting for review on each site, split by
   stage, with notifications when a queue changes.
 - **Google Calendar**: dots on days with events, and a day view (click a date) where you can add and remove events and tasks.
+- **Daily Tracker**: a check-in that asks every evening what you did, learned, missed and fucked up, and keeps
+  coming back the next day until you write it. A card above the dashboard clock shows your streak, or the day you still
+  have to write.
 - **Settings pages**: system **Updates** (with "Update all"), **Plugins** (a switch for every custom feature), weather
   city search, and uninstalling apps from the app page.
 - Smaller tweaks: the volume OSD hides while the power menu is open, and the theme reaches the terminal, GTK/Qt apps,
@@ -35,7 +38,8 @@ The base is Caelestia shell 2.7.0. On top of it I added:
 | ![Hackatime tab](reference/screenshots/06-hackatime.jpg) | ![Screenshot editor](reference/screenshots/19-screenshot-editor.jpg) | ![Toasts](reference/screenshots/33-toasts.jpg) |
 | Hackatime tab | Screenshot editor | Toasts |
 
-Every panel is pictured and measured in [`description.md`](description.md). (Notifications and calendar events in the
+The panels are pictured and measured in [`description.md`](description.md). The pictures were taken before the Daily
+Tracker card was added, so the dashboard clock is taller in them than it is now. (Notifications and calendar events in the
 screenshots are made up, and personal names and counts are pixelated.)
 
 ## Install
@@ -70,7 +74,8 @@ your own first: the steps below overwrite files in `~/.config` and `~/.local`.
 - **Reviews:** the review sites' addresses in `.local/bin/ysws-reviews` are placeholders (`ari.example`, ...). Put in the
   real ones for the sites you review on, sign in to them in Brave, and turn the Reviews card on in Settings → Plugins.
 - **Daily Tracker:** asks every evening what you did, learned, missed and fucked up, and nags the next day until you
-  write it. Turn it on with `systemctl --user enable --now daily-tracker`, or open it once with `daily-tracker`.
+  write it. It needs `gtk4`, `libadwaita` and `python-gobject`
+  (all in `packages/native.txt`). Turn it on with `systemctl --user enable --now daily-tracker`, or open it once with `daily-tracker`.
   A dashboard card above the clock shows your streak or the day you still have to write; click it to open.
   Entries stay in `~/.local/share/daily-tracker`, which this repo ignores.
 - Every custom shell feature can be switched off in **Settings → Plugins** (`.config/caelestia/plugins.json`).
@@ -98,17 +103,17 @@ Hover does most things, but these help (all in `.config/hypr/variables.lua`):
 | `.config/caelestia/` | Shell settings and feature toggles |
 | `.config/hypr/` | Hyprland (Lua) config |
 | `.config/*` | Terminal, prompt, GTK/Qt, btop, Discord, Spotify and editor theming |
-| `.local/bin/` | Helper scripts the shell calls (`gcal`, `ysws-reviews`, ...) |
+| `.local/bin/` | Helper scripts the shell calls (`gcal`, `ysws-reviews`, `caelestia-updates`, ...) and the `daily-tracker` command |
 | `.local/lib/daily-tracker/` | The Daily Tracker app (its service is in `.config/systemd/user/`) |
 | `.local/state/caelestia/scheme.json` | The active colour palette |
-| `home/` | Files that live directly in `~` |
+| `home/` | Files that live directly in `~`: Bash startup files and two boot scripts. The install steps don't copy them |
 | `packages/` | Explicitly installed packages (`native.txt`, `aur.txt`) and GNOME interface settings |
 | `description.md` | The look and behaviour of every panel, precisely enough to rebuild it elsewhere |
-| `reference/layout/` | Exact position, size, font and colour of every element in every panel |
+| `reference/layout/` | Exact position, size, font and colour of every element in nearly every panel (measured before the Daily Tracker card) |
 | `reference/tokens.json`, `material-shapes.json` | Colours, sizes, curves and shape outlines as plain data |
 | `reference/prototype/index.html` | The frame and main panels rebuilt in one web page; open it in a browser |
-| `reference/PORTING.md`, `reference/windows/` | Notes and GlazeWM/Windows Terminal configs for the Windows port |
-| `reference/screenshots/` | Every panel |
+| `reference/PORTING.md`, `reference/windows/` | Plans and draft configs for a Windows port. The port itself is on [`main`](../../tree/main) |
+| `reference/screenshots/` | Pictures of the panels |
 | `reference/fonts/` | Material Symbols Rounded (Apache-2.0) and Rubik (OFL) |
 | `reference/caelestia-shell-2.7.0/`, `caelestia-lib-0.1.0/`, `m3shapes/` | Upstream C++ sources (GPL-3.0, GPL-3.0, Apache-2.0) |
 | `session/preview-tools/` | Scripts that render panels in an isolated copy of the shell and export `reference/` data |
@@ -117,6 +122,7 @@ Hover does most things, but these help (all in `.config/hypr/variables.lua`):
 
 - Credentials: Google Calendar client and sign-in, WakaTime key, logins, signing keys.
 - Daily Tracker entries.
+- `kairosd`, a focus timer that `.config/systemd/user/kairosd.service` starts. Skip that file if you don't have it.
 - App data (browser, chat apps) and wallpapers. `reference/prototype` expects a wallpaper at `wallpapers/snep-1.jpg`.
 
 ## Credits and license
