@@ -102,6 +102,16 @@ def apply(tree):
     tree.patch("modules/dashboard/dash/ReviewsMini.qml",
         ("text: YswsReviews.total\n", "text: YswsReviews.rows.length > 0 ? YswsReviews.total : \"–\"\n"))
 
+    # Daily Tracker is a GTK app for Linux, so its card and its switch stay away
+    tree.patch("modules/dashboard/Dash.qml", ("Tweaks.cfg.trackerCard", "false"))
+    tree.patch("services/Tweaks.qml",
+        ("""                {
+                    key: "trackerCard",
+                    name: "Daily Tracker card",
+                    desc: "Streak, or the day you still have to write, above the clock"
+                },
+""", ""))
+
     # Nothing on Windows blurs behind a shape, so the frame brings its own blurred wallpaper
     tree.patch("modules/drawers/ContentWindow.qml",
         ("""    Item {

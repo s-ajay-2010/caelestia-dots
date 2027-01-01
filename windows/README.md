@@ -78,3 +78,4 @@ The shell starts and ends GlazeWM. If the shell stops for any reason, `caelestia
 - **Reviews:** on Linux a script reads Brave's cookies. On Windows, Brave encrypts them so that other programs cannot, so `extension/sites.js` asks the sites from inside the browser instead. Brave starts `caelestia.exe` for the extension (`src/cli/browserhost.cpp`), which takes requests from the shell on a pipe and passes them on. It can only count reviews and open pages; sign-ins never leave the browser. When a site changes its pages, `sites.js` and `.local/bin/ysws-reviews` both need the fix; raise `version` in `manifest.json`, and the extension loads itself again.
 - **Calendar:** `src/cli/gcal.cpp` does what `.local/bin/gcal` does.
 - **Hackatime** needs `~\.wakatime.cfg`.
+- **Daily Tracker** is a GTK app for Linux. `tools/qml_patches.py` takes its card and its switch out, so the clock keeps its full size.
