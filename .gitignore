@@ -1,8 +1,6 @@
 # Never commit credentials, even by accident
 client_secret*.json
 *token*.json
-# (design tokens, not a credential)
-!/reference/tokens.json
 *.jks
 *.password
 *.pem
@@ -21,6 +19,3 @@ session.json
 
 # Local wallpapers (not distributed)
 wallpapers/
-
-# Daily Tracker entries are a private diary
-/.local/share/daily-tracker/

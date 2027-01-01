@@ -1,9 +1,0 @@
-- Wrapper 0,0 282×153
-  - Battery 16,16 250×121
-    - StyledRect 38,82 205×55 r27.5 t.surfaceContainer
-      - MaterialIcon 200,90 32×39 "rocket_launch" icon 32px w400 onPrimary ink 32×39 FILL 1
-      - MaterialIcon 125,90 32×39 "balance" icon 32px w400 onSurfaceVariant ink 32×39
-      - StyledRect 192,86 47×47 r23.5 primary
-      - MaterialIcon 50,90 32×39 "energy_savings_leaf" icon 32px w400 onSurfaceVariant ink 32×39
-    - StyledText 16,16 132.9×21 "Remaining: 100%" GSF 16px w400 onSurface ink 132.9×21
-    - StyledText 16,49 250×21 "Fully charged!" GSF 16px w400 onSurface ink 108.5×21

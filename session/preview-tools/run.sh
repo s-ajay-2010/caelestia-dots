@@ -1,1 +1,0 @@
-env HOME=$PREVIEW/home USER=user PATH="$PREVIEW/home/.local/bin:/usr/local/bin:/usr/bin" XDG_CONFIG_HOME=$PREVIEW/home/.config XDG_STATE_HOME=$PREVIEW/home/.local/state XDG_CACHE_HOME=$PREVIEW/home/.cache XDG_DATA_HOME=$PREVIEW/home/.local/share timeout 50 dbus-run-session -- bash $PREVIEW/nest.sh 2>/dev/null | grep -v "LOG\]"
