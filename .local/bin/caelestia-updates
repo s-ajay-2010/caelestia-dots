@@ -315,14 +315,14 @@ def restart_shell():
     run(["qs", "-c", "caelestia", "kill"])
     wait(lambda: not any(alive(p) for p in old), 5)
     for _ in range(2):
-        hypr_exec("caelestia shell -d")
+        hypr_exec("caelestia shell start -d")
         if wait(lambda: set(shell_pids()) - old, 8):
             # Give the notification server a moment before anything notifies
             time.sleep(2)
             if settings:
                 run(["qs", "-c", "caelestia", "ipc", "call", "nexus", "openPage", "update"])
             return ""
-    return "The shell didn't come back. Press Ctrl+Super+Alt+R or run: caelestia shell -d"
+    return "The shell didn't come back. Press Ctrl+Super+Alt+R or run: caelestia shell start -d"
 
 
 # Updating
