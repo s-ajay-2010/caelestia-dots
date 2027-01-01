@@ -170,14 +170,14 @@ StyledRect {
         }
     }
 
-    // Restarts the whole shell (same as `caelestia shell -r -d`), detached so it outlives this process
+    // Restarts the whole shell (same as `caelestia shell restart -d`), detached so it outlives this process
     component ReloadToggle: Toggle {
         icon: "restart_alt"
         inactiveOnColour: Colours.palette.onSurfaceVariant
         isToggle: false
         onClicked: {
             root.screenState.utilities = false;
-            Quickshell.execDetached(["sh", "-c", "sleep 0.3; caelestia shell -r -d >/dev/null 2>&1"]);
+            Quickshell.execDetached(["sh", "-c", "sleep 0.3; caelestia shell restart -d >/dev/null 2>&1"]);
         }
     }
 

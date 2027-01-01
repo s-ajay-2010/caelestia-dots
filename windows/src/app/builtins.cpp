@@ -146,8 +146,8 @@ Job* shell(const QStringList& argv) {
                                     : Result{ .output = {}, .code = 1 };
         });
     }
-    if (script.contains(u"caelestia shell -r")) {
-        runDetached({ u"caelestia"_s, u"shell"_s, u"-r"_s, u"-d"_s });
+    if (script.contains(u"caelestia shell restart")) {
+        runDetached({ u"caelestia"_s, u"shell"_s, u"restart"_s, u"-d"_s });
         return reply({});
     }
     return nullptr;
