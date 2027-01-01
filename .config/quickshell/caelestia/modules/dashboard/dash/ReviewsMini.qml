@@ -62,6 +62,8 @@ Item {
                 required property var modelData
                 readonly property bool errored: !!modelData.error || modelData.pending < 0
                 readonly property bool expired: modelData.error === "not signed in"
+                // Two sites can have a program of the same name
+                readonly property bool sameName: YswsReviews.visibleRows.some(r => r.program === modelData.program && r.site !== modelData.site)
 
                 width: ListView.view.width
                 implicitHeight: row.implicitHeight + (errored ? 4 : 0)
@@ -90,7 +92,7 @@ Item {
 
                     StyledText {
                         Layout.fillWidth: true
-                        text: line.modelData.program === line.modelData.site ? line.modelData.site : line.modelData.program
+                        text: line.sameName ? `${line.modelData.program} · ${line.modelData.site}` : line.modelData.program
                         elide: Text.ElideRight
                         font: Tokens.font.body.small
                         color: Colours.palette.onSurfaceVariant

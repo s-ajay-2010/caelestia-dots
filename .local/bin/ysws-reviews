@@ -7,7 +7,7 @@ Each row: {site, program, key, pending, url, stages: [{name, count, info?}], err
 
 Usage:
   ysws-reviews             scrape every site, write the cache
-  ysws-reviews site NAME   scrape only this site (Ari/URI/Thesis/cont.d/Terra/Shipmas),
+  ysws-reviews site NAME   scrape only this site (Ari/URI/Thesis/cont.d/Terra/Shipmas/Opal),
                            merge into the existing cache — used for per-site notification polling"""
 import html, json, os, re, subprocess, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -31,7 +31,7 @@ def get(url):
     except urllib.error.HTTPError as e:
         if e.code in (301, 302, 303, 307, 308):
             raise RuntimeError("not signed in")
-        raise RuntimeError(f"HTTP {e.code}")
+        raise RuntimeError("not signed in" if e.code == 401 else f"HTTP {e.code}")
 
 
 def clean(page):
@@ -175,12 +175,33 @@ def shipmas():
     return [row("Shipmas", "Shipmas", "https://shipmas.example/admin/reviews", stages)]
 
 
+def opal():
+    base = "https://opal.example"
+    out = []
+    for e in json.loads(get(base + "/api/events"))["events"]:
+        if not e.get("isMember"):
+            continue
+        d = json.loads(get(f"{base}/api/events/{e['slug']}"))
+        if "projects.review" not in d.get("permissions", []):
+            continue
+        n = d["projectCounts"]  # A status with no projects is left out
+        stages = [{"name": "Pending", "count": n.get("pending", 0)}]
+        for name, count in (("With HQ", n.get("pending_hq")), ("With builders", n.get("changes_requested")), ("Fraud", d.get("fraudOpen"))):
+            if count:
+                stages.append({"name": name, "count": count, "info": True})
+        out.append(row("Opal", e["name"], f"{base}/events/{e['slug']}/projects?status=pending", stages))
+    if not out:
+        raise RuntimeError("no programs found")
+    return out
+
+
 SOURCES = [("Ari", ari, "https://ari.example/programs"),
            ("URI", uri, "https://uri.example/programs"),
            ("Thesis", thesis, "https://thesis.example/"),
            ("cont.d", contd, "https://contd.example/review"),
            ("Terra", terra, "https://terra.example/admin"),
-           ("Shipmas", shipmas, "https://shipmas.example/admin/reviews")]
+           ("Shipmas", shipmas, "https://shipmas.example/admin/reviews"),
+           ("Opal", opal, "https://opal.example/")]
 
 
 def previous_rows():
