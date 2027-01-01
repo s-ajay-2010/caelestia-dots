@@ -133,13 +133,30 @@ async function shipmas() {
     return [row("Shipmas", "Shipmas", url, stages)];
 }
 
+async function opal() {
+    const base = "https://opal.example";
+    const json = async path => JSON.parse(await get(base + path));
+    const { events } = await json("/api/events");
+    const found = await Promise.all(events.filter(event => event.isMember).map(async event => {
+        const { permissions, projectCounts: counts, fraudOpen } = await json(`/api/events/${event.slug}`);
+        if (!permissions?.includes("projects.review"))
+            return null;
+        // A status with no projects is left out
+        const info = [["With HQ", counts.pending_hq], ["With builders", counts.changes_requested], ["Fraud", fraudOpen]]
+            .filter(([, count]) => count).map(([name, count]) => ({ name, count, info: true }));
+        return row("Opal", event.name, `${base}/events/${event.slug}/projects?status=pending`, [{ name: "Pending", count: counts.pending ?? 0 }, ...info]);
+    }));
+    return found.filter(Boolean);
+}
+
 const SITES = {
     "Ari": [ari, "https://ari.example/programs"],
     "URI": [uri, "https://uri.example/programs"],
     "Thesis": [thesis, "https://thesis.example/"],
     "cont.d": [contd, "https://contd.example/review"],
     "Terra": [terra, "https://terra.example/admin"],
-    "Shipmas": [shipmas, "https://shipmas.example/admin/reviews"]
+    "Shipmas": [shipmas, "https://shipmas.example/admin/reviews"],
+    "Opal": [opal, "https://opal.example/"]
 };
 
 /// All sites, or only the one with this name. One that fails has an error instead of rows.

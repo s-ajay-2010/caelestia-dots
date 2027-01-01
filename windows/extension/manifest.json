@@ -2,7 +2,7 @@
     "manifest_version": 3,
     "name": "Caelestia Dashboard",
     "description": "Tells the Caelestia shell how many reviews are waiting, and switches to a tab that is already open.",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "minimum_chrome_version": "126",
     "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtSL0439k/ybBhCbARQx4ED3P9f/oUwxwEepSmOrpR5tSC4PdWl732nOjVkPO8uPuHJgB6tRKAbvTdX3FP5WUOtesAZoy2Apd7qkefvkMN5TtcvqdMlWjaYpmXMJo/ny3sv7m+jPNi2MWICRYVQjAEZY5LLZwtQgStEppHJuhKYhiKWomqkagQJFtfKz/yeBr8a0/dworeyZBBw8NM61/dtAIOxL0Ik4q7jYyjpr76w5anpltps9bHTF2TcGMHkLQeyY8Yf8/DJ683oaj2ugb4Apmu6/M8McmEk5VMiDXsyYwUdaVINpjbvJtLiTjdICY4/FxrG4N02DxZLynmC19BwIDAQAB",
     "permissions": ["nativeMessaging", "alarms", "storage", "scripting"],
@@ -14,6 +14,7 @@
         "https://terra.example/*",
         "https://api.terra.example/*",
         "https://shipmas.example/*",
+        "https://opal.example/*",
         "https://hackatime.hackclub.com/*"
     ],
     "background": { "service_worker": "background.js", "type": "module" },

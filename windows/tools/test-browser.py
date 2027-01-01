@@ -21,6 +21,10 @@ PAGES = {
     "contd.example/review/ships": "<a>1st pass <b>5</b></a>",
     "contd.example/review/pool": "<a>Pending <b>1</b></a>",
     "shipmas.example/admin/reviews": "<nav>Copy tracker post <b>2</b> waiting</nav> <p>6 approved, to grant</p>",
+    "opal.example/api/events": json.dumps({"events": [{"slug": "coral", "name": "Coral", "isMember": True}, {"slug": "mine", "name": "Mine", "isMember": True},
+                                                           {"slug": "other", "name": "Other", "isMember": False}]}),
+    "opal.example/api/events/coral": json.dumps({"permissions": ["projects.review"], "fraudOpen": 4, "projectCounts": {"pending": 7, "pending_hq": 2}}),
+    "opal.example/api/events/mine": json.dumps({"permissions": ["projects.view"], "fraudOpen": 0, "projectCounts": {"pending": 9}}),
 }
 QUEUE = [{"isUpdate": False}, {"isUpdate": True, "claimedBy": "x"}, {"isUpdate": True}]
 
@@ -119,9 +123,9 @@ try:
     answer = until(lambda: ask(type="reviews"))
     check("the extension connects", answer, "no answer. Targets: " + str([(t["type"], t["url"]) for t in devtools("list")]))
     if answer:
-        check("signed out everywhere", [s.get("error") for s in answer["sites"]] == ["not signed in"] * 6, answer)
+        check("signed out everywhere", [s.get("error") for s in answer["sites"]] == ["not signed in"] * 7, answer)
     if answer and not real:
-        for site in ("ari", "uri", "thesis", "contd", "shipmas", "terra"):
+        for site in ("ari", "uri", "thesis", "contd", "shipmas", "opal", "terra"):
             devtools("new?" + urllib.parse.quote(f"https://{site}.example/signin"), "PUT")
         time.sleep(2)
         got = {s["site"]: s.get("rows", s.get("error")) for s in ask(type="reviews")["sites"]}
@@ -131,7 +135,7 @@ try:
         sys.dont_write_bytecode = True
         loader.exec_module(linux)
         linux.get = lambda url: PAGES[url.removeprefix("https://")]
-        for site, read in (("Ari", linux.ari), ("URI", linux.uri), ("Thesis", linux.thesis), ("cont.d", linux.contd), ("Shipmas", linux.shipmas)):
+        for site, read in (("Ari", linux.ari), ("URI", linux.uri), ("Thesis", linux.thesis), ("cont.d", linux.contd), ("Shipmas", linux.shipmas), ("Opal", linux.opal)):
             check(f"{site} as on Linux", got[site] == read(), f"\n  {got[site]}\n  {read()}")
         check("Terra", got["Terra"] != "not signed in" and [(s["name"], s["count"]) for s in got["Terra"][0]["stages"]] ==
               [("New ships", 1), ("Updates", 2), ("Claimed", 1)] and got["Terra"][0]["pending"] == 3, got["Terra"])
