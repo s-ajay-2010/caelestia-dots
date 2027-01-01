@@ -7,6 +7,7 @@
     "reviewsCard": true,
     "reviewsTab": true,
     "singleRightPanel": true,
+    "trackerCard": true,
     "uninstallApps": true,
     "updatesPage": true,
     "wideCalendar": true

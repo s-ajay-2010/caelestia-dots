@@ -102,15 +102,46 @@ GridLayout {
         }
     }
 
-    Rect {
+    ColumnLayout {
         Layout.row: 1
+        Layout.fillWidth: false
         Layout.preferredWidth: dateTime.implicitWidth
         Layout.fillHeight: true
 
-        radius: Tokens.rounding.large
+        spacing: Tokens.spacing.medium
 
-        DateTime {
-            id: dateTime
+        Rect {
+            visible: Tweaks.cfg.trackerCard
+            Layout.fillWidth: true
+            Layout.preferredHeight: 92
+
+            radius: Tokens.rounding.large
+
+            Loader {
+                anchors.fill: parent
+                active: Tweaks.cfg.trackerCard
+                sourceComponent: Item {
+                    TrackerMini {
+                        onClicked: {
+                            DailyTracker.open();
+                            root.screenState.dashboard = false;
+                        }
+                    }
+                }
+            }
+        }
+
+        Rect {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+
+            radius: Tokens.rounding.large
+
+            DateTime {
+                id: dateTime
+
+                fontScale: Tweaks.cfg.trackerCard ? 0.8 : 1
+            }
         }
     }
 

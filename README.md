@@ -81,7 +81,11 @@ your own first: the steps below overwrite files in `~/.config` and `~/.local`.
   Tasks APIs enabled, save it as `~/.config/caelestia/gcal/client_secret.json`, then run `gcal auth`.
 - **Reviews:** the review sites' addresses in `.local/bin/ysws-reviews` (and `windows/extension/` on Windows) are placeholders (`ari.example`, ...). Put in the
   real ones for the sites you review on, sign in to them in Brave, and turn the Reviews card on in Settings → Plugins.
-- Every custom feature can be switched off in **Settings → Plugins** (`.config/caelestia/plugins.json`).
+- **Daily Tracker:** asks every evening what you did, learned, missed and fucked up, and nags the next day until you
+  write it. Turn it on with `systemctl --user enable --now daily-tracker`, or open it once with `daily-tracker`.
+  A dashboard card above the clock shows your streak or the day you still have to write; click it to open.
+  Entries stay in `~/.local/share/daily-tracker`, which this repo ignores.
+- Every custom shell feature can be switched off in **Settings → Plugins** (`.config/caelestia/plugins.json`).
 
 ## Install on Windows 11
 
@@ -130,6 +134,7 @@ Hover does most things, but these help on Arch (all in `.config/hypr/variables.l
 | `.config/hypr/` | Hyprland (Lua) config |
 | `.config/*` | Terminal, prompt, GTK/Qt, btop, Discord, Spotify and editor theming |
 | `.local/bin/` | Helper scripts the shell calls (`gcal`, `ysws-reviews`, ...) |
+| `.local/lib/daily-tracker/` | The Daily Tracker app (its service is in `.config/systemd/user/`) |
 | `.local/state/caelestia/scheme.json` | The active colour palette |
 | `home/` | Files that live directly in `~` |
 | `packages/` | Explicitly installed packages (`native.txt`, `aur.txt`) and GNOME interface settings |
@@ -147,6 +152,7 @@ Hover does most things, but these help on Arch (all in `.config/hypr/variables.l
 ## Not included
 
 - Credentials: Google Calendar client and sign-in, WakaTime key, logins, signing keys.
+- Daily Tracker entries.
 - App data (browser, chat apps) and wallpapers. `reference/prototype` expects a wallpaper at `wallpapers/snep-1.jpg`.
 
 ## Credits and license
