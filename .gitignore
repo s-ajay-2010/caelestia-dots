@@ -21,3 +21,6 @@ session.json
 
 # Local wallpapers (not distributed)
 wallpapers/
+
+# Daily Tracker entries are a private diary
+/.local/share/daily-tracker/
