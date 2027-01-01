@@ -2,8 +2,8 @@
 
 My Arch Linux + Hyprland desktop, built on a customised [Caelestia](https://github.com/caelestia-dots/shell) shell.
 
-> This is the **`dots-arch`** branch: the Linux setup I use every day. The [`main`](../../tree/main) branch is the
-> same desktop plus a native **Windows 11** port of the shell.
+> This is the **`dots-arch`** branch: the Linux version only, and the setup I use every day. The native **Windows 11**
+> port of the same shell is on [`main`](../../tree/main).
 
 ![The dashboard growing out of the frame, with the weather tab open](reference/screenshots/05-weather.jpg)
 
@@ -112,7 +112,6 @@ Hover does most things, but these help (all in `.config/hypr/variables.lua`):
 | `reference/layout/` | Exact position, size, font and colour of every element in nearly every panel (measured before the Daily Tracker card) |
 | `reference/tokens.json`, `material-shapes.json` | Colours, sizes, curves and shape outlines as plain data |
 | `reference/prototype/index.html` | The frame and main panels rebuilt in one web page; open it in a browser |
-| `reference/PORTING.md`, `reference/windows/` | Plans and draft configs for a Windows port. The port itself is on [`main`](../../tree/main) |
 | `reference/screenshots/` | Pictures of the panels |
 | `reference/fonts/` | Material Symbols Rounded (Apache-2.0) and Rubik (OFL) |
 | `reference/caelestia-shell-2.7.0/`, `caelestia-lib-0.1.0/`, `m3shapes/` | Upstream C++ sources (GPL-3.0, GPL-3.0, Apache-2.0) |

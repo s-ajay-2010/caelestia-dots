@@ -1,18 +1,18 @@
 # Caelestia desktop: full UI/UX specification
 
-This document describes one specific desktop precisely enough for an AI agent to rebuild its look, motion and behaviour on **Windows 10/11**. The original is Arch Linux + Hyprland 0.57 + a customised Caelestia shell 2.7.0 (Quickshell / Qt 6.12 QML).
+This document describes the desktop in this repo precisely enough to rebuild its look, motion and behaviour somewhere else, by hand or with an AI agent. It is Arch Linux + Hyprland 0.57 + a customised Caelestia shell 2.7.0 (Quickshell / Qt 6.12 QML). A finished **Windows 11** port is on the [`main`](../../tree/main) branch.
 
 **How to use it**
 
 - Sections 1–4 define the visual language. Build these as reusable tokens and components first.
 - Sections 5–15 define each surface: geometry, content, colours, states, interactions.
 - Sections 16–18 cover the tiling window manager, keybinds and app theming.
-- Section 19 maps everything to Windows and gives a build order. Section 20 is the acceptance checklist.
+- Section 19 covers other platforms. Section 20 is the acceptance checklist.
 - Numbers are the **values in effect on the live machine**, not upstream defaults, unless marked *(default, off here)*. Values marked ≈ are derived from layout maths.
 - Real screenshots are in `reference/screenshots/` and shown in the matching sections. **Compare against them as you build.** Every panel has at least one image.
 - When something is ambiguous, the source in this repo wins. Paths are given throughout; QML paths are relative to `.config/quickshell/caelestia/`, and C++ paths to `reference/caelestia-shell-2.7.0/`.
 
-**Files made for the port**, so you do not have to extract things yourself:
+**Files made for rebuilding it**, so you do not have to extract things yourself:
 
 | File | Use it for |
 |---|---|
@@ -20,8 +20,6 @@ This document describes one specific desktop precisely enough for an AI agent to
 | `reference/tokens.json` | Every colour, radius, spacing, font, curve, duration and panel size |
 | `reference/material-shapes.json` | The Material shapes as SVG paths and radii |
 | `reference/prototype/index.html` | A working web version of the frame, joints, jelly motion and main panels, written from this document. On the dashboard, frame, panel and card colours match the real screen to within 1/255. Its numbers are sample data |
-| `reference/windows/` | GlazeWM and Windows Terminal configs |
-| `reference/PORTING.md` | Only for a Qt port: what to keep, what to replace |
 
 **Units.** All distances are logical pixels at 100% scale on a 1920×1080 screen. **Font and icon sizes are in points**, as Qt uses them: `px = round(pt × 96 / 72)` (12 pt = 16 px, 14 pt = 19 px). Forgetting this makes everything 25% too small; skipping the rounding makes text slightly too narrow.
 
@@ -101,7 +99,7 @@ Source: `.local/state/caelestia/scheme.json`. Scheme `dynamic`, flavour `content
 
 Standard Material 3 pairing applies: text on `X` is `onX`.
 
-**Important discrepancy.** The apps (terminal, GTK, btop, Hyprland borders, Spotify, Discord) still carry a palette from an older generator run, with slightly bluer accents: primary `#cac1eb`, onPrimary `#322c4d`, secondary `#c9c4d6`, tertiary `#ecb8d1`, onSurface `#e6e1e5`, surfaceContainer `#201f22`, outline `#938f98`. The two are almost indistinguishable side by side. On Windows, use the shell palette above everywhere for consistency.
+**Important discrepancy.** The apps (terminal, GTK, btop, Hyprland borders, Spotify, Discord) still carry a palette from an older generator run, with slightly bluer accents: primary `#cac1eb`, onPrimary `#322c4d`, secondary `#c9c4d6`, tertiary `#ecb8d1`, onSurface `#e6e1e5`, surfaceContainer `#201f22`, outline `#938f98`. The two are almost indistinguishable side by side. In a rebuild, use the shell palette above everywhere for consistency.
 
 ### 2.2 Transparency model (essential)
 
@@ -138,7 +136,7 @@ The visual result: panel = dark glass; card on a panel = slightly lighter glass 
 
 ### 2.3 Blur
 
-The compositor blurs whatever is behind the shell and behind translucent windows: dual-Kawase, size 8, 2 passes, brightness 0.96, contrast 0.89, vibrancy 0.17, noise 0.012 (soft, roughly a 20–30 px Gaussian). **X-ray is on**, so blur samples the *wallpaper*, not the windows in between. On Windows this is good news: pre-blur the wallpaper once and draw it under the tint.
+The compositor blurs whatever is behind the shell and behind translucent windows: dual-Kawase, size 8, 2 passes, brightness 0.96, contrast 0.89, vibrancy 0.17, noise 0.012 (soft, roughly a 20–30 px Gaussian). **X-ray is on**, so blur samples the *wallpaper*, not the windows in between. For a rebuild this is good news: pre-blur the wallpaper once and draw it under the tint.
 
 ### 2.4 Shadow
 
@@ -331,7 +329,7 @@ Source: `modules/bar/`. Screenshot: `reference/screenshots/bar-left-strip.png`.
 
 Content column is **40 px** wide, centred, with 10 px either side. Top and bottom padding 16, gap between items 12. The bar has no background of its own; it *is* the frame. Top to bottom:
 
-1. **Logo**: distro icon, 19 px, tinted `tertiary`. Click toggles the launcher. (On Windows use any monochrome logo; `components/Logo.qml` has the Caelestia mark as SVG paths.)
+1. **Logo**: distro icon, 19 px, tinted `tertiary`. Click toggles the launcher. (Elsewhere use any monochrome logo; `components/Logo.qml` has the Caelestia mark as SVG paths.)
 2. **Workspaces** (5.1)
 3. flexible space
 4. **Active window title** (5.2)
@@ -424,7 +422,7 @@ Panel: 70% of the screen height (756 px), width follows the content (≈ 1710 px
 | Pinned | `keep` | `secondary` |
 | Fullscreen state | `fullscreen` | `tertiary` |
 
-On Windows: use the window handle for Address, executable name for class, and "Elevated: yes/no" in place of Xwayland.
+On Windows, use the window handle for Address, executable name for class, and "Elevated: yes/no" in place of Xwayland.
 
 ---
 
@@ -979,68 +977,11 @@ Profile defaults: `"font": {"face": "JetBrainsMono Nerd Font", "size": 12}`, `"o
 
 ---
 
-## 19. Building it on Windows
+## 19. Building it on another platform
 
-This section is design guidance and has **not been tested on a Windows machine**. Check tool options against their current documentation.
+For **Windows 11**, use the port on the [`main`](../../tree/main) branch: the same QML with the Linux-only parts replaced. The shell is GPL-3.0, so a port that you distribute must be too.
 
-### 19.1 Recommended stack
-
-| Part | Recommendation | Why |
-|---|---|---|
-| Shell | **Qt 6 (≥ 6.11) QML + C++** app | The QML in this repo becomes most of the UI, and the blob shader, m3shapes and curves carry over |
-| Tiling | **GlazeWM** (3.10 or newer) | Opacity on *all* windows, separate gaps for a single window, hidden title bars, focus follows mouse, WebSocket IPC for the bar |
-| Terminal | Windows Terminal + PowerShell 7 or fish in WSL | Same colours, 78% opacity |
-
-**Ready-made configs:** `reference/windows/glazewm-config.yaml` holds the gaps, opacity, corners, rules and keybinds of section 17, and `reference/windows/terminal-settings.json` the terminal. GlazeWM's own parser accepts the first; neither has been used on Windows yet.
-
-What GlazeWM does differently:
-
-- **Split direction** is manual (`Win+,` in the config), while Hyprland splits the longer side by itself. To get that back, let the shell send `set-tiling-direction` over IPC on each focus change: horizontal if the focused window is wider than tall, otherwise vertical.
-- **No window animations.** Open, close, move and workspace slides (17) are lost. Workspaces switch instantly; the bar's trailing pill still shows the change.
-- **No tabs or mouse binds.** The shell's keyboard and mouse hook can add `Win+drag` and `Win+scroll`.
-
-**komorebi** splits automatically and has some animations, but its transparency applies only to *unfocused* windows, so the 90% look on the focused window is lost. Its licence also covers personal use only.
-
-**Quickshell does not run on Windows.** Keep the QML components and replace the `Quickshell.*` imports with your own module of the same API. The C++ behind the `Caelestia.*` imports is in `reference/`, and most of it is plain Qt. **`reference/PORTING.md` lists every import, which files need no change, and what replaces the rest.** The shell is GPL-3.0, so a distributed port must be too.
-
-A web stack (Tauri/WebView2, or Zebar) also works: WebGL2 for the blob layer, CSS for the rest. Start from `reference/prototype/index.html`, which already has the frame, bar, dashboard, launcher, OSD and session menu with sample data. Expect higher memory use and more work on click-through. Ready-made bars such as YASB cannot do the fused frame.
-
-### 19.2 Windows techniques
-
-- **Overlay:** one borderless window per monitor with per-pixel alpha, `WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TOPMOST`. Click-through depends on how you draw:
-  - *Layered window* (`WS_EX_LAYERED` with `UpdateLayeredWindow`): Windows passes the mouse through wherever alpha is 0. But the shadow is not alpha 0, and the whole window is uploaded on every frame, which is slow at full screen.
-  - *GPU swap chain* (Qt Quick, WebView2, DirectComposition): there is no per-pixel hit-testing. Limit the window with `SetWindowRgn` to the frame and open panels, or toggle `WS_EX_TRANSPARENT` from a low-level mouse hook. Prefer the toggle: a region also cuts off drawing, so it has to include the shadow.
-  - Returning `HTTRANSPARENT` from `WM_NCHITTEST` is not enough: it only passes clicks to windows of the same thread.
-
-   Drop `NOACTIVATE` while the launcher, session menu or a text field needs the keyboard.
-- **Reserved space:** register app bars (`SHAppBarMessage`) of 60 px left and 10 px on the other sides, and the GlazeWM config expects this, because it adds its gaps to the remaining work area. Hide the taskbar.
-- **Blur:** DWM acrylic fills whole rectangles and cannot follow the blob outline. Render a **pre-blurred copy of the wallpaper** inside the blob shader, then the 85% tint. Thanks to x-ray blur (2.3) this matches the original.
-- **Windows' own look:** `DWMWA_BORDER_COLOR = DWMWA_COLOR_NONE`; `DWMWA_WINDOW_CORNER_PREFERENCE = DWMWCP_ROUND` gives 8 px, and 15 px is not available without clipping, so accept 8. Both need Windows 11; on Windows 10 windows keep square corners and a thin border. Opacity 0.90 through `SetLayeredWindowAttributes` (alpha 230) or the window manager's transparency option; skip games, video and GPU-heavy apps.
-- **`Super` tap:** needs a low-level keyboard hook that fires on key-up only if nothing else was pressed, and suppresses the Start menu. The same hook must also stop Start from opening after ordinary shortcuts: GlazeWM swallows the second key, so Windows sees a lone `Win` press. Sending an unassigned key such as `0xE8` while `Win` is down prevents it.
-- **Reserved keys:** `Win+L` always locks Windows and `Ctrl+Alt+Del` cannot be captured. Map the power menu to `Ctrl+Alt+End` or similar. Many other `Win+` keys need the hook to override the system.
-- **Lock screen:** the secure lock screen cannot be replaced. Build section 13 as an optional idle screen that calls `LockWorkStation()`; never collect the Windows password in it.
-- **Special workspaces:** GlazeWM has none. The config uses five extra named workspaces, and pressing the key again goes back. That replaces the screen instead of dropping over it.
-
-### 19.3 Data sources
-
-| Feature | Linux source | Windows equivalent |
-|---|---|---|
-| Media, seek, cover | MPRIS | `GlobalSystemMediaTransportControlsSessionManager` |
-| Volume, devices | PipeWire | Core Audio (`IAudioEndpointVolume`, `IMMDeviceEnumerator`) |
-| Visualiser, beat | cava, aubio | WASAPI loopback + FFT: 60 bars, 50 Hz–10 kHz, noise reduction 0.85 |
-| Brightness | brightnessctl, ddcutil | WMI `WmiMonitorBrightnessMethods`; DDC/CI via Dxva2 |
-| Notifications | D-Bus server | `UserNotificationListener` (needs package identity and user consent) |
-| Wi-Fi / Bluetooth | NetworkManager, BlueZ | `Windows.Devices.WiFi` or WLAN API / `Windows.Devices.Bluetooth` |
-| Battery, power mode | UPower | `Windows.System.Power`, power mode API |
-| CPU, GPU, temperatures | procfs, sensors | PDH counters, LibreHardwareMonitor |
-| Workspaces, titles | Hyprland IPC | GlazeWM IPC (WebSocket, port 6123) + `SetWinEventHook` |
-| Window preview | screencopy | DWM thumbnails |
-| Screenshot, record | grim, recorder | `Windows.Graphics.Capture` |
-| Apps for the launcher | .desktop files | Start Menu `.lnk` files + AppsFolder |
-| Weather | Open-Meteo | the same |
-| Calendar, Hackatime, Reviews | `.local/bin/gcal`, `ysws-reviews`, REST | port the Python scripts; replace the keyring and browser-cookie parts |
-
-### 19.4 Fonts to install
+### 19.1 Fonts to install
 
 | Font | Where |
 |---|---|
@@ -1051,7 +992,7 @@ A web stack (Tauri/WebView2, or Zebar) also works: WebGL2 for the blob layer, CS
 
 The static Material Symbols files cannot animate `FILL`. In a web UI load the font from the file with `@font-face` and `url()`: browsers ignore `FILL` on fonts loaded with `local()`. Use [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) where an app has no icon.
 
-### 19.5 Build order
+### 19.2 Build order
 
 1. Tokens and palette from `reference/tokens.json`, both transparency formulas, fonts, animation curves.
 2. Overlay window with the blob frame, blurred wallpaper and shadow. **Get this right before anything else**, and compare it with the prototype.
